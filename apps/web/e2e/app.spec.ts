@@ -67,3 +67,60 @@ test('explore shows the map and the timeline', async ({ page }) => {
   await expect(page.getByRole('list', { name: /সময়রেখা/ })).toBeVisible();
   await noSeriousA11yIssues(page);
 });
+
+test('settings offer optional sign-in; pages make no account requests without a session', async ({ page }) => {
+  const calls: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('supabase.co')) calls.push(r.url());
+  });
+  await page.goto('/today');
+  await page.goto('/learn');
+  expect(calls).toEqual([]);
+  await page.goto('/settings');
+  await expect(page.getByRole('heading', { name: 'অ্যাকাউন্ট ও সিঙ্ক' })).toBeVisible();
+  await expect(page.getByLabel('ইমেইল')).toBeVisible();
+  await noSeriousA11yIssues(page);
+});
+
+test('sign-in email request is PKCE-bound and offers the code fallback', async ({ page }) => {
+  let body: Record<string, unknown> | null = null;
+  await page.route('**/auth/v1/otp**', async (route) => {
+    body = route.request().postDataJSON() as Record<string, unknown>;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+  });
+  await page.goto('/settings');
+  await page.getByLabel('ইমেইল', { exact: true }).fill('learner@example.com');
+  await page.getByRole('button', { name: 'সাইন-ইন ইমেইল পাঠান' }).click();
+  await page.getByText('ইমেইলে কোড থাকলে এখানে লিখুন').click();
+  await expect(page.getByLabel('ইমেইলের কোড')).toBeVisible();
+  expect(body).toMatchObject({ email: 'learner@example.com', code_challenge_method: 's256' });
+  expect(String(body!.code_challenge).length).toBeGreaterThan(20);
+  await noSeriousA11yIssues(page);
+});
+
+test('a signed-in learner’s progress is pushed in one versioned write', async ({ page }) => {
+  const uid = '11111111-1111-1111-1111-111111111111';
+  const pushes: { payload: { expected_version: number; wipe: boolean; cards: unknown[]; profile: { epoch: string } } }[] = [];
+  await page.route('**/rest/v1/profiles**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await page.route('**/rest/v1/rpc/sync_push', async (r) => {
+    pushes.push(r.request().postDataJSON());
+    await r.fulfill({ status: 200, contentType: 'application/json', body: '1' });
+  });
+  await page.route('**/auth/v1/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: uid, email: 'learner@example.com' }) }));
+  const exp = Math.floor(Date.now() / 1000) + 3600;
+  await page.addInitScript(
+    ([uid, exp]) => {
+      const session = { access_token: 'test', refresh_token: 'test', token_type: 'bearer', expires_in: 3600, expires_at: exp, user: { id: uid, email: 'learner@example.com', aud: 'authenticated' } };
+      window.localStorage.setItem('sb-jugzdhzlefiddchadscv-auth-token', JSON.stringify(session));
+    },
+    [uid, exp] as const,
+  );
+  await page.goto('/learn/prachin-bangla-jati-o-janapad/1.1');
+  for (let i = 0; i < 10 && (await page.getByRole('button', { name: 'পরের অংশ' }).count()); i++) await page.getByRole('button', { name: 'পরের অংশ' }).click();
+  await page.getByRole('button', { name: 'দ্রুত স্মরণে যান' }).click();
+  // One push right after sign-in, then one a few seconds after the lesson marks its cards as seen.
+  await expect.poll(() => pushes.some((p) => p.payload.cards.length > 0), { timeout: 15_000 }).toBe(true);
+  expect(pushes[0]!.payload).toMatchObject({ expected_version: 0, wipe: false });
+  await page.goto('/settings');
+  await expect(page.getByText('learner@example.com')).toBeVisible();
+});

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Nav } from './Nav.tsx';
 import { SaveWarning } from './SaveWarning.tsx';
+import { SyncAgent } from './SyncAgent.tsx';
 
 /** Page frame: dark header with the title, content column, and the main navigation. */
 export function Shell({
@@ -45,6 +46,7 @@ export function Shell({
       </header>
       <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4 md:px-6">
         <SaveWarning />
+        <SyncAgent />
         {children}
       </main>
       <div className="md:hidden">

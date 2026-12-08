@@ -8,6 +8,8 @@ const config: NextConfig = {
   // STATIC_EXPORT=1 builds a static site (every page is prerendered); BASE_PATH serves it from a sub-path.
   ...(process.env.STATIC_EXPORT ? { output: 'export' as const, trailingSlash: true } : {}),
   ...(process.env.BASE_PATH ? { basePath: process.env.BASE_PATH } : {}),
+  // The app needs its own base path to build sign-in links.
+  env: { NEXT_PUBLIC_BASE_PATH: process.env.BASE_PATH ?? '' },
   outputFileTracingRoot: new URL('../..', import.meta.url).pathname,
 };
 export default config;

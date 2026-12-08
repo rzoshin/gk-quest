@@ -23,7 +23,7 @@ function ProfileForm({ initial }: { initial: Profile }) {
       className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        setProgress((x) => ({ ...x, profile: { goal, examDate: goal === 'bcs' && examDate ? examDate : null, dailyMinutes: minutes, onboarded: true } }));
+        setProgress((x) => ({ ...x, profile: { goal, examDate: goal === 'bcs' && examDate ? examDate : null, dailyMinutes: minutes, onboarded: true, updatedAt: new Date().toISOString() } }));
         router.push('/today');
       }}
     >
