@@ -76,7 +76,7 @@ describe('progress', () => {
     expect(p.activeDays).toEqual(['2026-12-08']);
     const w = recordAnswer(p, 'b', { correct: false, confidence: 'sure', latencyMs: 4000, questionType: 'mcq', context: 'review', chosenFactId: 'a' }, now, fake, true);
     expect(w.requeueAfter).toBe(4);
-    expect(w.progress.confusions).toEqual([{ factId: 'b', chosenFactId: 'a', at: now.toISOString() }]);
+    expect(w.progress.confusions).toEqual([{ id: expect.any(String), factId: 'b', chosenFactId: 'a', at: now.toISOString() }]);
   });
   it('survives a JSON round trip', () => {
     const p = recordAnswer(emptyProgress(), 'a', { correct: true, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review' }, now, fake, true).progress;
@@ -131,7 +131,7 @@ describe('progress', () => {
     let p = finishReading(emptyProgress(), '1.1', ['a', 'b']);
     for (let i = 0; i < 2; i++)
       p = recordAnswer(p, 'a', { correct: i === 1, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review', ...(i === 0 ? { chosenFactId: 'b' } : {}) }, now, fake, true).progress;
-    p = { ...p, confusions: [...p.confusions, { factId: 'b', chosenFactId: 'a' }] };
+    p = { ...p, confusions: [...p.confusions, { id: 'x1', factId: 'b', chosenFactId: 'a' }] };
     expect(pickCards('confusion', pool, p, now, (() => 0.5) as never).sort()).toEqual(['a', 'b']);
     expect(pickCards('vault', pool, p, now, (() => 0.5) as never)).toContain('b');
     expect(idsFromQuery('b,c,x,b', pool)).toEqual(['b']);

@@ -26,3 +26,26 @@ jobs:
       - run: pnpm --filter @gk-quest/web e2e --trace off
         env:
           CI: '1'
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Migrations apply twice and pass their tests
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f supabase/test/auth-stub.sql
+          for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; psql -v ON_ERROR_STOP=1 -q -f "$f"; done
+          for f in supabase/test/*.test.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done

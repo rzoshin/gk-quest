@@ -1,7 +1,7 @@
 'use client';
 import { useSyncExternalStore } from 'react';
 import { createFsrsScheduler, type MemoryScheduler } from '@gk-quest/memory-engine';
-import { emptyProgress, revive, type Progress } from './progress.ts';
+import { emptyProgress, newId, revive, type Progress } from './progress.ts';
 
 const KEY = 'gk-quest:progress:v1';
 const listeners = new Set<() => void>();
@@ -58,8 +58,10 @@ export function setProgress(next: Progress | ((p: Progress) => Progress)): boole
 /** Replaces all progress (reset or import) and invalidates work started before it. */
 export function replaceProgress(next: Progress): boolean {
   generation++;
-  // A new epoch makes this copy replace, not merge with, the synced copy on other devices.
-  return setProgress({ ...next, epoch: new Date().toISOString() });
+  // A new epoch, pushed at the next sync, makes this copy replace the server copy and so the copies
+  // on other devices. It stays tied to the account this browser syncs with.
+  const owner = load().owner;
+  return setProgress({ ...next, epoch: newId(), resetPending: true, owner });
 }
 
 /** Calls the listener after every change to progress, in this tab or another. Returns an unsubscribe function. */
