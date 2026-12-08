@@ -312,6 +312,26 @@ flags:
     claims:
       - { text: 'শশাংকের মৃত্যুর পর গৌড়ের রাজা হন- হর্ষবর্ধন', doc: D26, page: 93 }
     reference: Standard accounts say his son Manava ruled briefly, after which Gauda passed to Bhaskaravarman of Kamarupa and Harsha's sphere
+  - code: R27
+    title: Maurya as the first dynasty of ancient India
+    status: open
+    claims:
+      - { text: 'প্রাচীন ভারতের প্রথম রাজবংশ: মৌর্য বংশ', doc: D02, page: 29 }
+      - { text: 'প্রাচীন ভারতের প্রথম রাজবংশ: মৌর্য বংশ', doc: D26, page: 123 }
+    reference: Earlier dynasties ruled Magadha (Haryanka, Shishunaga, Nanda); the Mauryas were the first empire across most of the subcontinent
+  - code: R28
+    title: Last Gupta ruler
+    status: open
+    claims:
+      - { text: 'শেষ শাসক: দ্বিতীয় জীবিত গুপ্ত/ বিষ্ণু গুপ্ত', doc: D02, page: 56 }
+      - { text: 'শেষ শাসক: দ্বিতীয় জীবিত গুপ্ত/ বিষ্ণু গুপ্ত', doc: D26, page: 124 }
+    reference: Vishnugupta is usually named the last imperial Gupta; Jivitagupta II belongs to the Later Guptas of Magadha, a separate line
+  - code: R29
+    title: Meghaduta called a mahakavya
+    status: open
+    claims:
+      - { text: 'কালিদাসের মহাকাব্য হলো - মেঘদূত', doc: D02, page: 64 }
+    reference: Meghaduta is a lyric poem (খণ্ডকাব্য); Raghuvamsha and Kumarasambhava are the mahakavyas
   - code: U1
     title: Mohammadullah's term start
     status: open
