@@ -1,10 +1,10 @@
 import { DAY_MS, type MemoryScheduler } from '@gk-quest/memory-engine';
 import { describe, expect, it } from 'vitest';
-import { pickCards } from '../components/ReviewSession.tsx';
-import { pickEvents } from '../components/Chronology.tsx';
+import { idsFromQuery, pickCards } from '../components/ReviewSession.tsx';
+import { focusEvents, pickEvents } from '../components/Chronology.tsx';
 import { bn, normAnswer } from '../lib/bn.ts';
 import { buildExam, scoreExam } from '../lib/exam.ts';
-import { emptyProgress, finishReading, recordAnswer, revive, streak } from '../lib/progress.ts';
+import { emptyProgress, finishReading, LOG_MAX, logUnscheduled, recordAnswer, revive, streak } from '../lib/progress.ts';
 import { buildMcq, checkTyped } from '../lib/questions.ts';
 import { advance, current, startSession } from '../lib/session.ts';
 import { fact } from './fixtures.ts';
@@ -62,6 +62,12 @@ describe('session', () => {
     s = advance(s, true, null);
     expect(s).toMatchObject({ correct: 4, wrong: 1, answered: ['a', 'b', 'c', 'd', 'e'] });
   });
+  it('ends instead of repeating a missed last card at once', () => {
+    let s = startSession(['a']);
+    s = advance(s, false, 4);
+    expect(current(s)).toBeNull();
+    expect(s).toMatchObject({ wrong: 1, done: ['a'] });
+  });
 });
 
 describe('progress', () => {
@@ -81,10 +87,37 @@ describe('progress', () => {
   });
   it('survives a JSON round trip', () => {
     const p = recordAnswer(emptyProgress(), 'a', { correct: true, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review' }, now, fake, true).progress;
-    const back = revive(JSON.parse(JSON.stringify(p)));
+    const back = revive(JSON.parse(JSON.stringify(finishReading(p, '1.1', ['b']))));
+    expect(back.cards.b!.mastery).toBe('learning');
     expect(back.cards.a!.dueAt).toBeInstanceOf(Date);
     expect(back.cards.a!.dueAt!.getTime()).toBe(p.cards.a!.dueAt!.getTime());
     expect(back.exams).toEqual([]);
+  });
+  it('refuses files that are not progress and drops malformed entries', () => {
+    expect(() => revive(null)).toThrow();
+    expect(() => revive({ version: 2, cards: {} })).toThrow();
+    expect(() => revive({ version: 1 })).toThrow();
+    const good = recordAnswer(emptyProgress(), 'a', { correct: true, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review' }, now, fake, true).progress;
+    const raw = JSON.parse(JSON.stringify(good));
+    raw.cards.b = { factId: 'zzz' };
+    raw.cards.c = 'oops';
+    raw.log.push({ nope: 1 });
+    raw.activeDays.push(42);
+    raw.exams = 'x';
+    raw.profile = { goal: 'other', dailyMinutes: -3, examDate: 'soon' };
+    const back = revive(raw);
+    expect(Object.keys(back.cards)).toEqual(['a']);
+    expect(back.log).toHaveLength(1);
+    expect(back.activeDays).toEqual(['2026-12-08']);
+    expect(back.exams).toEqual([]);
+    expect(back.profile).toEqual({ goal: 'bcs', examDate: null, dailyMinutes: 15, onboarded: false });
+  });
+  it('keeps the answer log bounded', () => {
+    let p = emptyProgress();
+    for (let i = 0; i < LOG_MAX + 5; i++) p = logUnscheduled(p, 'a', { correct: true, questionType: 'mcq', context: 'exam' }, now);
+    expect(p.log).toHaveLength(LOG_MAX);
+    expect(p.log.every((l) => l.grade === null)).toBe(true);
+    expect(p.cards).toEqual({});
   });
   it('counts a streak that ends today or yesterday', () => {
     const p = { ...emptyProgress(), activeDays: ['2026-12-05', '2026-12-06', '2026-12-07'] };
@@ -99,6 +132,17 @@ describe('progress', () => {
     const recall = (c: { factId: string }) => (c.factId === 'b' ? 0.1 : 0.5);
     expect(pickCards('due', pool, p, later, recall as never)).toEqual(['b', 'a']);
     expect(pickCards('due', pool, p, now, recall as never)).toEqual([]);
+  });
+  it('practises confusion pairs from the vault and reads planned ids from the address', () => {
+    const pool = [fact('a'), fact('b'), fact('c', { quiz: false })];
+    let p = finishReading(emptyProgress(), '1.1', ['a', 'b']);
+    for (let i = 0; i < 2; i++)
+      p = recordAnswer(p, 'a', { correct: i === 1, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review', ...(i === 0 ? { chosenFactId: 'b' } : {}) }, now, fake, true).progress;
+    p = { ...p, confusions: [...p.confusions, { factId: 'b', chosenFactId: 'a' }] };
+    expect(pickCards('confusion', pool, p, now, (() => 0.5) as never).sort()).toEqual(['a', 'b']);
+    expect(pickCards('vault', pool, p, now, (() => 0.5) as never)).toContain('b');
+    expect(idsFromQuery('b,c,x,b', pool)).toEqual(['b']);
+    expect(idsFromQuery('', pool)).toBeNull();
   });
 });
 
@@ -121,9 +165,14 @@ describe('exam', () => {
 
 describe('chronology', () => {
   it('picks events with distinct years', () => {
-    const ev = [1, 1, 2, 3, 4, 5].map((y, i) => ({ year: y, when: String(y), label: `e${i}` }));
+    const ev = [1, 1, 2, 3, 4, 5].map((y, i) => ({ year: y, when: String(y), label: `e${i}`, facts: [] }));
     const r = pickEvents(ev, 4, 2);
     expect(r).toHaveLength(4);
     expect(new Set(r.map((e) => e.year)).size).toBe(4);
+  });
+  it('focuses on events of the planned facts when there are enough', () => {
+    const ev = [1, 2, 3, 4, 5].map((y) => ({ year: y, when: String(y), label: `e${y}`, facts: [`f${y}`] }));
+    expect(focusEvents(ev, ['f1', 'f2', 'f3', 'f4'], 4).map((e) => e.year)).toEqual([1, 2, 3, 4]);
+    expect(focusEvents(ev, ['f1'], 4)).toHaveLength(5);
   });
 });

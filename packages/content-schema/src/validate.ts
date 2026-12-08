@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { Figure, Flag, Lesson, Module, PastQuestion, type Basemap, type Source } from './schema.ts';
+import { Figure, Flag, Lesson, Module, PastQuestion, SAFE_PATH, type Basemap, type Source } from './schema.ts';
 
 export interface SourceDoc {
   id: string;
@@ -206,9 +206,13 @@ export function validateContent(raw: RawContent, sources: SourceDoc[]): { bundle
     if (fig.kind === 'map') {
       const base = raw.basemaps?.[fig.basemap];
       if (!base) issues.push({ file, message: `unknown basemap ${fig.basemap}` });
-      else
+      else {
+        const paths: [string, string][] = [['(country)', base.country], ...Object.entries(base.districts).map(([k, v]): [string, string] => [k, v.d])];
+        for (const [name, d] of paths)
+          if (!SAFE_PATH.test(d)) issues.push({ file, message: `basemap ${fig.basemap}: path for ${name} has characters other than M, L, Z and numbers` });
         for (const r of fig.regions)
           for (const d of [...r.districts, ...(r.labelAt ? [r.labelAt] : [])]) if (!base.districts[d]) issues.push({ file, message: `"${r.name}": district ${d} is not in basemap ${fig.basemap}` });
+      }
     } else {
       fig.events.forEach((e, i) => {
         const prev = fig.events[i - 1];

@@ -37,7 +37,7 @@ export default function LearnPage() {
         })}
       </ol>
       <p className="text-sm text-muted">
-        মানচিত্র আর সময়রেখা আলাদা করে দেখতে: <a className="underline" href="/explore">এক্সপ্লোর</a> · উৎসের তালিকা: <a className="underline" href="/sources">উৎস</a>
+        মানচিত্র আর সময়রেখা আলাদা করে দেখতে: <Link className="underline" href="/explore">এক্সপ্লোর</Link> · উৎসের তালিকা: <Link className="underline" href="/sources">উৎস</Link>
       </p>
     </Shell>
   );

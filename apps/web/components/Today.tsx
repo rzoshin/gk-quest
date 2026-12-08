@@ -47,11 +47,14 @@ export function Today({ lessons, modules, bcsLinked, quizIds }: { lessons: Today
   });
   const daysLeft = p.profile.examDate ? Math.ceil((new Date(`${p.profile.examDate}T00:00:00`).getTime() - now.getTime()) / 86_400_000) : null;
 
+  // Each step opens exactly the cards (or challenge) the plan picked.
+  const ids = (list: readonly string[]) => encodeURIComponent(list.join(','));
   const stepView = plan.steps.map((s) => {
-    if (s.kind === 'reviews') return { label: `রিভিশন: ${bn(s.factIds.length)}টি কার্ড`, href: '/review', seconds: s.seconds };
-    if (s.kind === 'vault') return { label: 'ভল্ট: আগে ভুল হওয়া একটি তথ্য', href: '/review?mode=vault', seconds: s.seconds };
+    if (s.kind === 'reviews') return { label: `রিভিশন: ${bn(s.factIds.length)}টি কার্ড`, href: `/review?ids=${ids(s.factIds)}`, seconds: s.seconds };
+    if (s.kind === 'vault') return { label: 'ভল্ট: আগে ভুল হওয়া একটি তথ্য', href: `/review?mode=vault&ids=${ids([s.factId])}`, seconds: s.seconds };
     if (s.kind === 'new_chunk') return { label: `নতুন: পাঠ ${bn(nextLesson!.id)}, ${nextLesson!.title}`, href: nextLesson!.href, seconds: s.seconds };
-    return { label: s.mode === 'chronology' ? 'চ্যালেঞ্জ: কালানুক্রম সাজান' : 'চ্যালেঞ্জ: বিভ্রান্তি জোড়া', href: s.mode === 'chronology' ? '/practice/chronology' : '/review?mode=vault', seconds: s.seconds };
+    if (s.mode === 'chronology') return { label: 'চ্যালেঞ্জ: কালানুক্রম সাজান', href: `/practice/chronology?ids=${ids(s.factIds)}`, seconds: s.seconds };
+    return { label: 'চ্যালেঞ্জ: বিভ্রান্তি জোড়া', href: '/review?mode=confusion', seconds: s.seconds };
   });
   const first = stepView[0];
 
@@ -60,7 +63,11 @@ export function Today({ lessons, modules, bcsLinked, quizIds }: { lessons: Today
     return { recall: c ? sched.recall(c.memory, now) : 0, formatsPassed: c?.formatsPassed.length ?? 0 };
   };
   const modRows = modules.map((m, i) => {
-    const ls = m.lessons.map((l) => ({ mastery: lessonMastery(l.factIds.map(recallOf)), cardCount: l.factIds.length }));
+    // Only quizzable facts are cards; held facts (open flags) are not counted against the learner.
+    const ls = m.lessons.map((l) => {
+      const cardIds = l.factIds.filter((id) => quiz.has(id));
+      return { mastery: lessonMastery(cardIds.map(recallOf)), cardCount: cardIds.length };
+    });
     return { title: m.title, pct: moduleMastery(ls), color: BAR[i % BAR.length]! };
   });
 

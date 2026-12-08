@@ -20,10 +20,13 @@ export function advance(s: SessionState, correct: boolean, requeueAfter: number 
   const [id, ...rest] = s.queue;
   if (id === undefined) return s;
   const first = isFirstAnswer(s, id);
-  const queue = requeueAfter !== null ? [...rest.slice(0, requeueAfter), id, ...rest.slice(requeueAfter)] : rest;
+  // A missed card comes back after others; if it was the last one, there is nothing to space it with,
+  // so the session ends and the card stays due (it is already in the Vault) instead of repeating at once.
+  const requeue = requeueAfter !== null && rest.length > 0;
+  const queue = requeue ? [...rest.slice(0, requeueAfter), id, ...rest.slice(requeueAfter)] : rest;
   return {
     queue,
-    done: requeueAfter === null ? [...s.done, id] : s.done,
+    done: requeue ? s.done : [...s.done, id],
     answered: first ? [...s.answered, id] : s.answered,
     correct: s.correct + (first && correct ? 1 : 0),
     wrong: s.wrong + (first && !correct ? 1 : 0),

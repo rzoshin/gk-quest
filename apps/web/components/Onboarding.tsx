@@ -1,14 +1,23 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { setProgress, useProgress } from '@/lib/store.ts';
+import type { Profile } from '@/lib/progress.ts';
+import { progressGeneration, setProgress, useHydrated, useProgress } from '@/lib/store.ts';
 
+/** Goal, exam date and daily time. The form starts from the saved profile once the browser store is read. */
 export function Onboarding() {
   const p = useProgress();
+  const hydrated = useHydrated();
+  if (!hydrated) return <div className="rounded-2xl bg-white p-4 text-muted">লোড হচ্ছে…</div>;
+  // Keyed on the generation so a reset or import refills the form.
+  return <ProfileForm key={progressGeneration()} initial={p.profile} />;
+}
+
+function ProfileForm({ initial }: { initial: Profile }) {
   const router = useRouter();
-  const [goal, setGoal] = useState(p.profile.goal);
-  const [examDate, setExamDate] = useState(p.profile.examDate ?? '');
-  const [minutes, setMinutes] = useState(p.profile.dailyMinutes);
+  const [goal, setGoal] = useState(initial.goal);
+  const [examDate, setExamDate] = useState(initial.examDate ?? '');
+  const [minutes, setMinutes] = useState(initial.dailyMinutes);
   return (
     <form
       className="flex flex-col gap-4"

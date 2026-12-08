@@ -1,4 +1,5 @@
 'use client';
+import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { bn } from '@/lib/bn.ts';
 import { hash } from '@/lib/questions.ts';
@@ -7,6 +8,14 @@ export interface ChronoEvent {
   year: number;
   when: string;
   label: string;
+  facts: string[];
+}
+
+/** Events linked to the given facts, or all of them when fewer than n are linked. */
+export function focusEvents(events: readonly ChronoEvent[], factIds: readonly string[], n: number): readonly ChronoEvent[] {
+  const want = new Set(factIds);
+  const linked = events.filter((e) => e.facts.some((f) => want.has(f)));
+  return new Set(linked.map((e) => e.year)).size >= n ? linked : events;
 }
 
 /** Picks n events with distinct years, in a seeded shuffled order. */
@@ -18,7 +27,10 @@ export function pickEvents(events: readonly ChronoEvent[], n: number, seed: numb
 
 export function Chronology({ events }: { events: ChronoEvent[] }) {
   const [seed, setSeed] = useState(1);
-  const round = useMemo(() => pickEvents(events, 4, seed), [events, seed]);
+  // A Daily Quest challenge passes the facts studied recently (?ids=a,b); prefer their events.
+  const idsParam = useSearchParams().get('ids');
+  const focus = useMemo(() => focusEvents(events, idsParam ? idsParam.split(',') : [], 4), [events, idsParam]);
+  const round = useMemo(() => pickEvents(focus, 4, seed), [focus, seed]);
   const [order, setOrder] = useState<number[]>([]);
   const checked = order.length === round.length;
   const correct = [...round].sort((a, b) => a.year - b.year);

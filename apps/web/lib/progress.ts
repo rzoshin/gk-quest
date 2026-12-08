@@ -1,4 +1,5 @@
 import {
+  MASTERY_STATES,
   applyAnswer,
   buildVault,
   markSeen,
@@ -52,9 +53,13 @@ export const emptyProgress = (): Progress => ({
   exams: [],
 });
 
+/** The answer log keeps only the most recent entries so the saved progress stays small. */
+export const LOG_MAX = 2000;
+const capLog = (log: LogEntry[]) => (log.length > LOG_MAX ? log.slice(log.length - LOG_MAX) : log);
+
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-/** Marks every fact of a lesson as seen (Not started → Learning) and records the lesson as read. */
+/** Marks the given (quizzable) facts of a lesson as seen (Not started → Learning) and records the lesson as read. */
 export function finishReading(p: Progress, lessonId: string, factIds: readonly string[]): Progress {
   const cards = { ...p.cards };
   for (const id of factIds) cards[id] = markSeen(cards[id] ?? newCardState(id));
@@ -85,16 +90,30 @@ export function recordAnswer(
     progress: {
       ...p,
       cards: { ...p.cards, [factId]: out.state },
-      log: [
+      log: capLog([
         ...p.log,
         { factId, at: now.toISOString(), correct: answer.correct, confidence: answer.confidence, context: answer.context, questionType: answer.questionType, grade: out.grade },
-      ],
+      ]),
       confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId }] : p.confusions,
       activeDays: p.activeDays.includes(day) ? p.activeDays : [...p.activeDays, day],
     },
     requeueAfter: out.requeueAfter,
     becameLeech: out.becameLeech,
     state: out.state,
+  };
+}
+
+/**
+ * Logs an answer without moving its schedule (grade null), e.g. a correct exam answer, where the
+ * learner gave no confidence and no per-item time. The day still counts towards the streak.
+ */
+export function logUnscheduled(p: Progress, factId: string, answer: Pick<Answer, 'correct' | 'context' | 'questionType' | 'chosenFactId'>, now: Date): Progress {
+  const day = dayKey(now);
+  return {
+    ...p,
+    log: capLog([...p.log, { factId, at: now.toISOString(), correct: answer.correct, confidence: 'unsure', context: answer.context, questionType: answer.questionType, grade: null }]),
+    confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId }] : p.confusions,
+    activeDays: p.activeDays.includes(day) ? p.activeDays : [...p.activeDays, day],
   };
 }
 
@@ -115,10 +134,49 @@ export function vault(p: Progress) {
   return buildVault(Object.values(p.cards), p.confusions);
 }
 
-/** Dates come back from JSON as strings; the engine accepts both, but keep them as Date in memory. */
-export function revive(p: Progress): Progress {
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === 'string';
+const isDay = (v: unknown): v is string => isStr(v) && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const toDate = (v: unknown): Date | null => {
+  if (!isStr(v) && !(v instanceof Date)) return null;
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/**
+ * Reads saved or imported progress. Throws if it is not GK Quest progress at all; otherwise keeps
+ * every well-formed entry, drops malformed ones, and turns date strings back into Dates.
+ */
+export function revive(input: unknown): Progress {
+  if (!isObj(input) || input.version !== 1 || !isObj(input.cards)) throw new Error('not GK Quest progress (version 1)');
+  const base = emptyProgress();
+  const prof = isObj(input.profile) ? input.profile : {};
+  const profile: Profile = {
+    goal: prof.goal === 'general' ? 'general' : 'bcs',
+    examDate: isDay(prof.examDate) ? prof.examDate : null,
+    dailyMinutes: isNum(prof.dailyMinutes) && prof.dailyMinutes > 0 && prof.dailyMinutes <= 240 ? prof.dailyMinutes : base.profile.dailyMinutes,
+    onboarded: prof.onboarded === true,
+  };
   const cards: Record<string, CardState> = {};
-  for (const [k, c] of Object.entries(p.cards))
-    cards[k] = { ...c, dueAt: c.dueAt ? new Date(c.dueAt) : null, lastReviewAt: c.lastReviewAt ? new Date(c.lastReviewAt) : null };
-  return { ...emptyProgress(), ...p, profile: { ...emptyProgress().profile, ...p.profile }, cards };
+  for (const [k, c] of Object.entries(input.cards)) {
+    if (!isObj(c) || c.factId !== k || (c.memory !== null && !isObj(c.memory)) || !MASTERY_STATES.includes(c.mastery as never) || !Array.isArray(c.formatsPassed)) continue;
+    cards[k] = { ...(c as unknown as CardState), dueAt: toDate(c.dueAt), lastReviewAt: toDate(c.lastReviewAt) };
+  }
+  const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+  const log = arr(input.log).filter((e): e is LogEntry => isObj(e) && isStr(e.factId) && isStr(e.at) && typeof e.correct === 'boolean');
+  const confusions = arr(input.confusions).filter((e): e is ConfusionEvent => isObj(e) && isStr(e.factId) && isStr(e.chosenFactId));
+  const exams = arr(input.exams).filter(
+    (e): e is Progress['exams'][number] => isObj(e) && isStr(e.at) && isStr(e.kind) && [e.score, e.outOf, e.correct, e.wrong, e.skipped].every(isNum),
+  );
+  return {
+    version: 1,
+    profile,
+    cards,
+    log: capLog(log),
+    confusions,
+    lessonsDone: arr(input.lessonsDone).filter(isStr),
+    activeDays: arr(input.activeDays).filter(isDay),
+    exams,
+  };
 }

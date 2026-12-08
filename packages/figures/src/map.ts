@@ -1,9 +1,15 @@
-import type { Basemap, MapFigure } from '@gk-quest/content-schema';
+import { SAFE_PATH, type Basemap, type MapFigure } from '@gk-quest/content-schema';
 import { DISPUTED, PALETTE, esc } from './palette.ts';
 
 export interface RenderOptions {
   /** Facts with an open flag; elements that show them are drawn as disputed. */
   disputed?: ReadonlySet<string>;
+}
+
+/** Path data goes into markup unescaped, so anything but M/L/Z commands and numbers is refused. */
+function safePath(d: string): string {
+  if (!SAFE_PATH.test(d)) throw new Error('basemap path data has unexpected characters');
+  return d;
 }
 
 export function project(base: Basemap, lon: number, lat: number): [number, number] {
@@ -48,9 +54,9 @@ export function renderMap(fig: MapFigure, base: Basemap, opts: RenderOptions = {
   for (const [name, d] of Object.entries(base.districts)) {
     const c = owner.get(name);
     const fill = c ? PALETTE[c]!.fill : '#f4f1ea';
-    layers.push(`<path d="${d.d}" fill="${fill}" stroke="#ffffff" stroke-width="1.2"><title>${esc(d.bn)}</title></path>`);
+    layers.push(`<path d="${safePath(d.d)}" fill="${fill}" stroke="#ffffff" stroke-width="1.2"><title>${esc(d.bn)}</title></path>`);
   }
-  layers.push(`<path d="${base.country}" fill="none" stroke="#5f5a50" stroke-width="1.6"/>`);
+  layers.push(`<path d="${safePath(base.country)}" fill="none" stroke="#5f5a50" stroke-width="1.6"/>`);
   // Outline regions as hatching.
   for (const r of fig.regions.filter((r) => r.style === 'outline')) {
     const ink = PALETTE[r.color]!.ink;
@@ -58,7 +64,7 @@ export function renderMap(fig: MapFigure, base: Basemap, opts: RenderOptions = {
     defs.push(
       `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="${ink}" stroke-width="2.2" opacity="0.55"/></pattern>`,
     );
-    for (const d of r.districts) layers.push(`<path d="${base.districts[d]!.d}" fill="url(#${id})" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+    for (const d of r.districts) layers.push(`<path d="${safePath(base.districts[d]!.d)}" fill="url(#${id})" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
   }
   // Region labels.
   const labels: string[] = [];

@@ -13,7 +13,7 @@ const COLORS: Record<string, string> = {
   mastered: '#0f1b2d',
 };
 
-export function ProgressView({ lessons }: { lessons: { id: string; title: string; factIds: string[] }[] }) {
+export function ProgressView({ lessons, quizIds }: { lessons: { id: string; title: string; factIds: string[] }[]; quizIds: string[] }) {
   const p = useProgress();
   const hydrated = useHydrated();
   const [s, setS] = useState<MemoryScheduler | null>(null);
@@ -22,7 +22,9 @@ export function ProgressView({ lessons }: { lessons: { id: string; title: string
   }, []);
   if (!hydrated || !s) return null;
   const now = new Date();
-  const all = lessons.flatMap((l) => l.factIds);
+  // Only quizzable facts are cards; held facts are left out of every count.
+  const quiz = new Set(quizIds);
+  const all = lessons.flatMap((l) => l.factIds).filter((id) => quiz.has(id));
   const counts = Object.fromEntries(MASTERY_STATES.map((m) => [m, 0])) as Record<string, number>;
   for (const id of all) counts[p.cards[id]?.mastery ?? 'not_started']!++;
   const reviews = p.log.filter((l) => l.grade !== null);
@@ -61,7 +63,7 @@ export function ProgressView({ lessons }: { lessons: { id: string; title: string
         <h2 className="m-0 text-base font-bold">পাঠ অনুযায়ী দক্ষতা</h2>
         <p className="m-0 text-[13px] text-muted">স্মরণের সম্ভাবনা আর কত ধরনের প্রশ্নে পেরেছেন, দুটো মিলিয়ে। রিভিশন না করলে ধীরে ধীরে কমে।</p>
         {lessons.map((l) => {
-          const m = lessonMastery(l.factIds.map((id) => ({ recall: p.cards[id] ? s.recall(p.cards[id]!.memory, now) : 0, formatsPassed: p.cards[id]?.formatsPassed.length ?? 0 })));
+          const m = lessonMastery(l.factIds.filter((id) => quiz.has(id)).map((id) => ({ recall: p.cards[id] ? s.recall(p.cards[id]!.memory, now) : 0, formatsPassed: p.cards[id]?.formatsPassed.length ?? 0 })));
           return (
             <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_6rem_2.5rem] items-center gap-2 text-sm">
               <span className="truncate">

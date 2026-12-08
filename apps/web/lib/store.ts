@@ -6,42 +6,70 @@ import { emptyProgress, revive, type Progress } from './progress.ts';
 const KEY = 'gk-quest:progress:v1';
 const listeners = new Set<() => void>();
 let state: Progress | null = null;
+/** False while the last write to browser storage failed; unsaved progress then lives only in memory. */
+let saved = true;
+/** Bumped by reset and import, so work started before them (e.g. an exam being scored) can tell. */
+let generation = 0;
 const SERVER = emptyProgress();
 
-function load(): Progress {
-  if (state) return state;
+function readStored(): Progress {
   try {
     const raw = window.localStorage.getItem(KEY);
-    state = raw ? revive(JSON.parse(raw) as Progress) : emptyProgress();
+    return raw ? revive(JSON.parse(raw)) : emptyProgress();
   } catch {
-    state = emptyProgress();
+    return emptyProgress();
   }
+}
+
+function load(): Progress {
+  state ??= readStored();
   return state;
 }
+
+const notify = () => listeners.forEach((l) => l());
 
 export function getProgress(): Progress {
   return typeof window === 'undefined' ? SERVER : load();
 }
 
-export function setProgress(next: Progress | ((p: Progress) => Progress)) {
-  const value = typeof next === 'function' ? next(load()) : next;
+export const progressGeneration = () => generation;
+export const isSaved = () => saved;
+
+/**
+ * Updates progress. An updater function runs on the latest saved copy (re-read from storage), so
+ * changes made in another tab since this tab last read it are kept rather than overwritten.
+ * Returns false if the browser refused to store the result.
+ */
+export function setProgress(next: Progress | ((p: Progress) => Progress)): boolean {
+  const base = saved ? readStored() : load();
+  const value = typeof next === 'function' ? next(base) : next;
   state = value;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(value));
+    saved = true;
   } catch {
-    // Storage full or blocked: progress stays in memory for this visit.
+    // Storage full or blocked: keep the progress in memory for this visit and say so.
+    saved = false;
   }
-  listeners.forEach((l) => l());
+  notify();
+  return saved;
+}
+
+/** Replaces all progress (reset or import) and invalidates work started before it. */
+export function replaceProgress(next: Progress): boolean {
+  generation++;
+  return setProgress(next);
 }
 
 export function resetProgress() {
-  setProgress(emptyProgress());
+  return replaceProgress(emptyProgress());
 }
 
 function subscribe(l: () => void) {
   listeners.add(l);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
+    // key is null when another tab cleared storage.
+    if (e.key === KEY || e.key === null) {
       state = null;
       l();
     }
@@ -51,6 +79,15 @@ function subscribe(l: () => void) {
     listeners.delete(l);
     window.removeEventListener('storage', onStorage);
   };
+}
+
+/** True while the last save to browser storage failed. */
+export function useSaveFailed(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => !saved,
+    () => false,
+  );
 }
 
 /** The learner's progress, kept in this browser. Server renders see an empty profile. */

@@ -10,7 +10,8 @@ import { getProgress, getScheduler, setProgress, useHydrated } from '@/lib/store
 import type { FactView } from '@/lib/types.ts';
 import { Question } from './Question.tsx';
 
-export type ReviewMode = 'due' | 'vault' | 'new' | 'practice';
+export type ReviewMode = 'due' | 'vault' | 'confusion' | 'new' | 'practice';
+const MODES: readonly ReviewMode[] = ['due', 'vault', 'confusion', 'new', 'practice'];
 const SESSION_MAX = 24;
 
 /** Picks the cards for a session from the learner's progress. */
@@ -25,9 +26,11 @@ export function pickCards(mode: ReviewMode, pool: readonly FactView[], progress:
       .slice(0, SESSION_MAX)
       .map((c) => c.factId);
   if (mode === 'new') return seen.filter((c) => c.reps === 0).slice(0, SESSION_MAX).map((c) => c.factId);
-  if (mode === 'vault') {
+  if (mode === 'vault' || mode === 'confusion') {
     const v = vault(progress);
-    return [...new Set([...v.stubborn, ...v.wrong, ...v.lowConfidence])].filter((id) => quiz.has(id)).slice(0, SESSION_MAX);
+    const pairs = v.confusionPairs.flatMap((c) => [c.a, c.b]);
+    const ids = mode === 'confusion' ? pairs : [...v.stubborn, ...v.wrong, ...pairs, ...v.lowConfidence];
+    return [...new Set(ids)].filter((id) => quiz.has(id)).slice(0, SESSION_MAX);
   }
   // Practice: seen cards, least recently reviewed first.
   return seen
@@ -36,10 +39,21 @@ export function pickCards(mode: ReviewMode, pool: readonly FactView[], progress:
     .map((c) => c.factId);
 }
 
-export function ReviewSession({ pool, ids }: { pool: FactView[]; ids?: string[] }) {
+/** Card ids from the address (?ids=a,b), e.g. the cards a Daily Quest step planned; unknown ids are dropped. */
+export function idsFromQuery(raw: string | null, pool: readonly FactView[]): string[] | null {
+  if (!raw) return null;
+  const quiz = new Set(pool.filter((f) => f.quiz).map((f) => f.id));
+  const ids = [...new Set(raw.split(','))].filter((id) => quiz.has(id)).slice(0, SESSION_MAX);
+  return ids.length ? ids : null;
+}
+
+export function ReviewSession({ pool }: { pool: FactView[] }) {
   const hydrated = useHydrated();
   const params = useSearchParams();
-  const mode = (params.get('mode') as ReviewMode | null) ?? 'due';
+  const m = params.get('mode') as ReviewMode | null;
+  const mode: ReviewMode = m && MODES.includes(m) ? m : 'due';
+  const idsParam = params.get('ids');
+  const ids = useMemo(() => idsFromQuery(idsParam, pool), [idsParam, pool]);
   const byId = useMemo(() => new Map(pool.map((f) => [f.id, f])), [pool]);
   const [session, setSession] = useState<SessionState | null>(null);
   const [step, setStep] = useState(0);
@@ -99,8 +113,11 @@ export function ReviewSession({ pool, ids }: { pool: FactView[]; ids?: string[] 
   const onAnswered = async (a: Answer) => {
     const s = await getScheduler();
     const before = getProgress().cards[id]?.mastery ?? 'not_started';
-    const r = recordAnswer(getProgress(), id, a, new Date(), s, isFirstAnswer(session, id));
-    setProgress(r.progress);
+    let r!: ReturnType<typeof recordAnswer>;
+    setProgress((p) => {
+      r = recordAnswer(p, id, a, new Date(), s, isFirstAnswer(session, id));
+      return r.progress;
+    });
     last.current = { requeue: r.requeueAfter, state: r.state, correct: a.correct };
     if (r.state.mastery !== before) setChanges((c) => [...c.filter((x) => x.id !== id), { id, from: before, to: r.state.mastery }]);
   };

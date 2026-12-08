@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { revive, type Progress } from '@/lib/progress.ts';
-import { resetProgress, setProgress, useProgress } from '@/lib/store.ts';
+import { revive } from '@/lib/progress.ts';
+import { replaceProgress, resetProgress, useProgress } from '@/lib/store.ts';
 import { Onboarding } from './Onboarding.tsx';
 
 export function Settings() {
@@ -39,12 +39,13 @@ export function Settings() {
                 const f = e.target.files?.[0];
                 if (!f) return;
                 try {
-                  const data = JSON.parse(await f.text()) as Progress;
-                  if (data.version !== 1 || typeof data.cards !== 'object') throw new Error('bad file');
-                  setProgress(revive(data));
-                  setMsg('অগ্রগতি তোলা হয়েছে।');
+                  // revive() refuses anything that is not GK Quest progress and drops malformed entries.
+                  const data = revive(JSON.parse(await f.text()));
+                  setMsg(replaceProgress(data) ? 'অগ্রগতি তোলা হয়েছে।' : 'অগ্রগতি তোলা হয়েছে, কিন্তু এই ব্রাউজারে সংরক্ষণ করা গেল না।');
                 } catch {
-                  setMsg('ফাইলটি পড়া গেল না।');
+                  setMsg('ফাইলটি পড়া গেল না। এটি GK Quest থেকে নামানো অগ্রগতির ফাইল কি না দেখুন।');
+                } finally {
+                  e.target.value = '';
                 }
               }}
             />

@@ -5,7 +5,7 @@ import type { Confidence } from '@gk-quest/memory-engine';
 import { bn } from '@/lib/bn.ts';
 import { finishReading, recordAnswer } from '@/lib/progress.ts';
 import { checkTyped } from '@/lib/questions.ts';
-import { getProgress, getScheduler, setProgress } from '@/lib/store.ts';
+import { getScheduler, setProgress } from '@/lib/store.ts';
 import type { FactView, LessonView } from '@/lib/types.ts';
 import { AskedBadges, Figure, FlagNote, Prose, Sources } from './bits.tsx';
 
@@ -18,7 +18,7 @@ export function LessonPlayer({ lesson }: { lesson: LessonView }) {
   const visible = showAll ? lesson.chunks : lesson.chunks.slice(part, part + 1);
 
   const go = (n: number) => {
-    if (n >= total) setProgress((p) => finishReading(p, lesson.id, lesson.facts.map((f) => f.id)));
+    if (n >= total) setProgress((p) => finishReading(p, lesson.id, lesson.facts.filter((f) => f.quiz).map((f) => f.id)));
     setPart(n);
     window.scrollTo({ top: 0 });
   };
@@ -98,6 +98,8 @@ function QuickRecall({ lesson, facts }: { lesson: LessonView; facts: Map<string,
   const [result, setResult] = useState<boolean | null>(null);
   const [needConf, setNeedConf] = useState(false);
   const shownAt = useRef(Date.now());
+  /** Time from showing the prompt to checking the typed answer (not including the confidence tap). */
+  const latency = useRef(0);
   const [score, setScore] = useState(0);
   const items = lesson.quickRecall.filter((q) => facts.get(q.fact)?.quiz);
   const q = items[i];
@@ -107,8 +109,8 @@ function QuickRecall({ lesson, facts }: { lesson: LessonView; facts: Map<string,
 
   const record = async (correct: boolean, confidence: Confidence) => {
     const s = await getScheduler();
-    const r = recordAnswer(getProgress(), q!.fact, { correct, confidence, latencyMs: Date.now() - shownAt.current, questionType: 'typed_recall', context: 'lesson', quickRecall: true }, new Date(), s, true);
-    setProgress(r.progress);
+    const answer = { correct, confidence, latencyMs: latency.current, questionType: 'typed_recall', context: 'lesson', quickRecall: true } as const;
+    setProgress((p) => recordAnswer(p, q!.fact, answer, new Date(), s, true).progress);
   };
 
   if (!q)
@@ -143,6 +145,7 @@ function QuickRecall({ lesson, facts }: { lesson: LessonView; facts: Map<string,
           e.preventDefault();
           if (result !== null || !typed.trim()) return;
           const ok = checkTyped(typed, [...q.answers, fact.answer, ...fact.accept]);
+          latency.current = Date.now() - shownAt.current;
           setResult(ok);
           if (ok) setNeedConf(true);
           else void record(false, 'sure');
