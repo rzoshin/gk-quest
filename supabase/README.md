@@ -40,7 +40,8 @@ the most recent 2000.
 1. **SQL Editor** → New query → paste `migrations/0001_progress.sql` → Run.
 2. **Authentication → URL Configuration**: Site URL `https://rzoshin.github.io/gk-quest/`; add
    redirect URLs `https://rzoshin.github.io/gk-quest/**` and `http://localhost:3000/**`.
-3. **Authentication → Emails → Magic Link** template: add the line `Your code: {{ .Token }}`, so
-   the email also carries the 6-digit code.
+3. Optional, needs custom SMTP (step 4): in the **Magic Link** email template add
+   `Your code: {{ .Token }}`, so a link opened in another browser or app can be replaced by the code.
+   Until then, learners open the link in the browser where they asked for it.
 4. Supabase's built-in email sender allows only a few sign-in emails per hour. For real use, set up
    custom SMTP under **Authentication → Emails**.

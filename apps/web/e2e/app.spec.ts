@@ -91,6 +91,7 @@ test('sign-in email request is PKCE-bound and offers the code fallback', async (
   await page.goto('/settings');
   await page.getByLabel('ইমেইল', { exact: true }).fill('learner@example.com');
   await page.getByRole('button', { name: 'সাইন-ইন ইমেইল পাঠান' }).click();
+  await page.getByText('ইমেইলে কোড থাকলে এখানে লিখুন').click();
   await expect(page.getByLabel('ইমেইলের কোড')).toBeVisible();
   expect(body).toMatchObject({ email: 'learner@example.com', code_challenge_method: 's256' });
   expect(String(body!.code_challenge).length).toBeGreaterThan(20);
