@@ -90,7 +90,9 @@ facts:
     statement: 'ফা-হিয়েনের গমনকাল: ৩৮০-৪১৪ খ্রিস্টাব্দ।'
     prompt: 'D27 অনুযায়ী ফা-হিয়েনের গমনকাল কত?'
     answer: '৩৮০–৪১৪ খ্রিস্টাব্দ'
-    note: 'D02 gives a different date for Fa-Hien (see flag R1); that claim belongs to lesson 2.3.'
+    note: 'D02 gives a different date for Fa-Hien, and the standard reference gives c. 399–412 (see flag R1).'
+    flags: [R1]
+    quiz: false
     sources:
       - { doc: D27, page: 10, heading: প্রাচীন বাংলা/ভারতে আগমনকারী পর্যটক }
   - id: f1.5.08

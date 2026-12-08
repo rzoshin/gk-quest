@@ -18,6 +18,8 @@ export interface RawContent {
   lessons: Record<string, unknown>;
   flags: Record<string, unknown>;
   pastQuestions: Record<string, unknown>;
+  /** YAML files the loader did not recognise; each is reported as an issue. */
+  unrecognized?: string[];
 }
 
 export interface ContentBundle {
@@ -69,12 +71,21 @@ export function validateContent(raw: RawContent, sources: SourceDoc[]): { bundle
     pastQuestions: parseAll(PastQuestion, raw.pastQuestions, issues, list('pastQuestions')),
   };
 
-  const docs = new Map(sources.map((s) => [s.id, s]));
+  for (const f of raw.unrecognized ?? []) issues.push({ file: f, message: 'YAML file in an unrecognised place; it was not validated' });
+
+  const docs = new Map<string, SourceDoc>();
+  for (const s of sources) {
+    if (!/^D\d{2}$/.test(s.id)) issues.push({ file: 'sources/index.tsv', message: `bad document id "${s.id}"` });
+    if (!Number.isInteger(s.pages) || s.pages < 1) issues.push({ file: 'sources/index.tsv', message: `${s.id}: page count must be a positive whole number` });
+    if (docs.has(s.id)) issues.push({ file: 'sources/index.tsv', message: `duplicate document id ${s.id}` });
+    docs.set(s.id, s);
+  }
   const checkSource = (file: string, where: string, s: { doc: string; page?: number | undefined; pageEnd?: number | undefined }) => {
     const doc = docs.get(s.doc);
     if (!doc) return issues.push({ file, message: `${where}: unknown source document ${s.doc}` });
-    const last = s.pageEnd ?? s.page;
-    if (last !== undefined && last > doc.pages) issues.push({ file, message: `${where}: ${s.doc} has ${doc.pages} pages, cited page ${last}` });
+    for (const p of [s.page, s.pageEnd]) {
+      if (p !== undefined && !(p <= doc.pages)) issues.push({ file, message: `${where}: ${s.doc} has ${doc.pages} pages, cited page ${p}` });
+    }
   };
 
   const flagCodes = new Map<string, Flag>();
@@ -141,8 +152,14 @@ export function validateContent(raw: RawContent, sources: SourceDoc[]): { bundle
     }
   }
 
+  const moduleIds = new Set<number>();
+  const slugs = new Set<string>();
   for (const m of bundle.modules) {
     const file = `module ${m.id}`;
+    if (moduleIds.has(m.id)) issues.push({ file, message: `duplicate module id ${m.id}` });
+    if (slugs.has(m.slug)) issues.push({ file, message: `duplicate module slug ${m.slug}` });
+    moduleIds.add(m.id);
+    slugs.add(m.slug);
     m.primarySources.forEach((d) => checkSource(file, 'primarySources', { doc: d }));
     m.lessons.forEach((id, i) => {
       const l = lessonsById.get(id);

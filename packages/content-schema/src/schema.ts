@@ -10,12 +10,18 @@ export const text = z
 export const DocId = z.string().regex(/^D\d{2}$/, 'doc id like D01');
 export const FlagCode = z.string().regex(/^[CRU]\d+$/, 'flag code like C17, R3 or U2');
 export const SupplementaryCode = z.string().regex(/^S[1-6]$/, 'supplementary item S1–S6');
-export const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date like 2026-12-08');
+export const IsoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'date like 2026-12-08')
+  .refine((s) => {
+    const d = new Date(`${s}T00:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  }, 'not a real calendar date');
 
 export const LessonId = z.string().regex(/^\d{1,2}\.\d{1,2}$/, 'lesson id like 1.3');
 export const FactId = z.string().regex(/^f\d{1,2}\.\d{1,2}\.\d{2,3}$/, 'fact id like f1.3.07');
 export const ChunkId = z.string().regex(/^c\d{1,2}\.\d{1,2}\.\d{1,2}$/, 'chunk id like c1.3.2');
-export const PastQuestionId = z.string().regex(/^pq-\d{2}-[a-z0-9-]+$/, 'past question id like pq-44-oldest-janapad');
+export const PastQuestionId = z.string().regex(/^pq-\d{1,2}-[a-z0-9-]+$/, 'past question id like pq-44-oldest-janapad');
 
 /**
  * A pointer into a lecture PDF: document, page (range) and the slide's own heading.
@@ -98,7 +104,7 @@ export const Module = z
     id: z.number().int().min(1),
     slug: z.string().regex(/^[a-z0-9-]+$/),
     title: text,
-    titleEn: z.string().min(1),
+    titleEn: text,
     primarySources: z.array(DocId).min(1),
     lessons: z.array(LessonId).min(1),
   })
@@ -108,7 +114,7 @@ export type Module = z.infer<typeof Module>;
 export const PastQuestion = z
   .object({
     id: PastQuestionId,
-    exam: z.object({ bcs: z.number().int().min(10).max(60), kind: z.enum(['prelim', 'written']), special: z.boolean().optional() }).strict(),
+    exam: z.object({ bcs: z.number().int().min(1).max(99), kind: z.enum(['prelim', 'written']), special: z.boolean().optional() }).strict(),
     question: text,
     source: Source,
     lesson: LessonId,
@@ -119,17 +125,20 @@ export type PastQuestion = z.infer<typeof PastQuestion>;
 
 export const FlagClaim = z
   .object({ text, doc: DocId, page: z.number().int().min(1).optional(), pageEnd: z.number().int().min(1).optional() })
-  .strict();
+  .strict()
+  .refine((c) => c.pageEnd === undefined || (c.page !== undefined && c.pageEnd >= c.page), {
+    message: 'pageEnd needs page and must be ≥ page',
+  });
 
 export const Flag = z
   .object({
     code: FlagCode,
-    title: z.string().min(1),
+    title: text,
     claims: z.array(FlagClaim).min(1),
     /** For R flags: what standard references say instead. */
-    reference: z.string().min(1).optional(),
+    reference: text.optional(),
     status: z.enum(['open', 'ruled']),
-    ruling: z.object({ decision: z.string().min(1), date: IsoDate }).strict().optional(),
+    ruling: z.object({ decision: text, date: IsoDate }).strict().optional(),
   })
   .strict()
   .refine((f) => (f.status === 'ruled') === (f.ruling !== undefined), { message: 'a ruled flag needs a ruling, an open one must not have one' });

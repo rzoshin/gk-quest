@@ -134,6 +134,7 @@ flags:
     status: open
     claims:
       - { text: '309/301 CE', doc: D02, page: 61 }
+      - { text: '৩৮০–৪১৪ খ্রিস্টাব্দ', doc: D27, page: 10 }
     reference: c. 399–412 CE, under Chandragupta II
   - code: R2
     title: Amartya Sen's role at Nalanda

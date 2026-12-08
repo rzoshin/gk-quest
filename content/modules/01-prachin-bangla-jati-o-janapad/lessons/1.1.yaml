@@ -212,9 +212,10 @@ facts:
       - { doc: D26, page: 26, heading: ভোটচীনীয়/মঙ্গোলীয় }
   - id: f1.1.20
     kind: date
-    statement: 'খ্রিষ্টপূর্ব ১৫০০ অব্দে আফগানিস্তানের খাইবার গিরিপথ দিয়ে ককেশীয় অঞ্চলের শ্বেতকায় আর্যগণ বঙ্গ ভূখণ্ডে আগমন করে।'
+    statement: 'খ্রিষ্টপূর্ব ১৫০০ অব্দে আফগানিস্তানের খাইবার গিরিপথ দিয়ে শ্বেতকায় আর্যগণ বঙ্গ ভূখণ্ডে আগমন করে।'
     prompt: 'আর্যরা কখন এবং কোন পথে এ অঞ্চলে আসে?'
     answer: 'খ্রিস্টপূর্ব ১৫০০ অব্দে, খাইবার গিরিপথ দিয়ে'
+    note: 'The slide also calls the Aryans "ককেশীয় অঞ্চলের"; their homeland is disputed (flag C17), so it is taught only in f1.1.21, which is not quizzed.'
     sources:
       - { doc: D01, page: 38, heading: '[বাঙালি জাতির উদ্ভব]' }
       - { doc: D26, page: 28, heading: '[বাঙালি জাতির উদ্ভব]' }

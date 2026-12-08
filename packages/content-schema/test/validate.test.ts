@@ -103,6 +103,35 @@ describe('validateContent', () => {
     };
     expect(messages(raw(lesson(), { pastQuestions: { 'pq.yaml': pq } }))).toContain('pq-44-x links unknown fact f1.1.07');
   });
+
+  it('rejects impossible dates, bad page ranges and bad source indexes', () => {
+    const tf = fact('f1.1.01', { timeSensitive: true, referenceDate: '2026-02-30' });
+    expect(messages(raw(lesson({ facts: [tf] }))).some((x) => x.includes('not a real calendar date'))).toBe(true);
+    const badClaim = { flags: [{ code: 'C1', title: 'x', status: 'open', claims: [{ text: 'a', doc: 'D01', page: 9, pageEnd: 3 }] }] };
+    expect(messages(raw(lesson(), { flags: { 'flags.yaml': badClaim } })).some((x) => x.includes('pageEnd'))).toBe(true);
+    const range = fact('f1.1.01', { sources: [{ doc: 'D01', page: 90, pageEnd: 91, heading: 'x' }] });
+    expect(messages(raw(lesson({ facts: [range] }))).filter((x) => x.includes('D01 has 84 pages'))).toHaveLength(2);
+    const idx = parseSourceIndex('D01\t84\ta.pdf\nD01\tx\tb.pdf\n');
+    const m = validateContent(raw(), idx).issues.map((i) => i.message);
+    expect(m).toContain('duplicate document id D01');
+    expect(m).toContain('D01: page count must be a positive whole number');
+  });
+
+  it('rejects duplicate modules and reports unrecognised files', () => {
+    const m = messages(raw(lesson(), { modules: { 'a/module.yaml': moduleFile, 'b/module.yaml': moduleFile }, unrecognized: ['stray.yaml'] }));
+    expect(m).toContain('duplicate module id 1');
+    expect(m).toContain('duplicate module slug m1');
+    expect(m).toContain('YAML file in an unrecognised place; it was not validated');
+  });
+
+  it('accepts early BCS numbers', () => {
+    const pq = {
+      pastQuestions: [
+        { id: 'pq-1-x', exam: { bcs: 1, kind: 'prelim' }, question: 'প্রশ্ন?', source: src(15), lesson: '1.1', facts: ['f1.1.01'] },
+      ],
+    };
+    expect(messages(raw(lesson(), { pastQuestions: { 'pq.yaml': pq } }))).toEqual([]);
+  });
 });
 
 describe('repository content', () => {
