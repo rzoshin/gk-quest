@@ -146,3 +146,74 @@ export type Flag = z.infer<typeof Flag>;
 
 export const FlagFile = z.object({ flags: z.array(Flag) }).strict();
 export const PastQuestionFile = z.object({ pastQuestions: z.array(PastQuestion) }).strict();
+
+/** Illustrations. Every drawn element links the facts it shows, so it inherits their sources and flags. */
+export const FigureId = z.string().regex(/^fig\d+\.\d+$/, 'figure id like fig1.1');
+const Placement = z.object({ lesson: LessonId, after: ChunkId }).strict();
+const FigureBase = {
+  id: FigureId,
+  title: text,
+  caption: text,
+  placements: z.array(Placement).min(1),
+};
+const facts = z.array(FactId).min(1);
+
+export const MapRegion = z
+  .object({
+    name: text,
+    facts,
+    /** District names as in the basemap (English). */
+    districts: z.array(z.string().min(1)).min(1),
+    /** fill: a janapad; outline: a sub-region drawn over another one. */
+    style: z.enum(['fill', 'outline']).default('fill'),
+    color: z.number().int().min(1).max(8),
+    /** District to place the label in; defaults to the middle of the region's districts. */
+    labelAt: z.string().min(1).optional(),
+  })
+  .strict();
+export const MapMarker = z
+  .object({
+    name: text,
+    facts,
+    lat: z.number().min(-90).max(90),
+    lon: z.number().min(-180).max(180),
+    /** Short line under the name, e.g. the present-day place. */
+    note: text.optional(),
+    color: z.number().int().min(1).max(8).optional(),
+    /** Which side of the dot the name goes. */
+    labelSide: z.enum(['left', 'right']).default('right'),
+  })
+  .strict();
+export const MapFigure = z
+  .object({ ...FigureBase, kind: z.literal('map'), basemap: z.string().regex(/^[a-z0-9-]+$/), regions: z.array(MapRegion), markers: z.array(MapMarker) })
+  .strict();
+
+export const TimelineEvent = z
+  .object({
+    /** Year used for ordering; negative for BCE. */
+    year: z.number().int(),
+    /** How the date is shown, in the slides' wording (e.g. "খ্রিস্টপূর্ব ১৫০০"). */
+    when: text,
+    label: text,
+    facts,
+  })
+  .strict();
+export const TimelineFigure = z
+  .object({ ...FigureBase, kind: z.literal('timeline'), events: z.array(TimelineEvent).min(2) })
+  .strict();
+
+export const Figure = z.discriminatedUnion('kind', [MapFigure, TimelineFigure]);
+export type Figure = z.infer<typeof Figure>;
+export type MapFigure = z.infer<typeof MapFigure>;
+export type TimelineFigure = z.infer<typeof TimelineFigure>;
+export const FigureFile = z.object({ figures: z.array(Figure) }).strict();
+
+/** A projected basemap (content/geo/<name>.json). */
+export interface Basemap {
+  attribution: string;
+  projection: { lon0: number; lat1: number; k: number; scale: number };
+  width: number;
+  height: number;
+  country: string;
+  districts: Record<string, { bn: string; d: string; c: [number, number] }>;
+}

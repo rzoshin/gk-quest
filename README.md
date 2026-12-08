@@ -10,7 +10,7 @@ A BCS-focused learning platform for Bangladesh Affairs (বাংলাদেশ
 | 2. Product architecture | Approved 2026-12-08 |
 | 3. UX/UI | Clickable mockups approved 2026-12-08 |
 | 4. Learning engine | Done: `packages/memory-engine` |
-| 5. Content | Module 1 pilot in review |
+| 5. Content | Module 1 pilot done (with map and timeline); modules 2–16 to follow |
 | 6. Full application | Not started |
 | 7. QA and launch | Not started |
 

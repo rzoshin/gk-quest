@@ -134,6 +134,40 @@ describe('validateContent', () => {
   });
 });
 
+describe('figures', () => {
+  const basemaps = { bd: { attribution: '', projection: { lon0: 0, lat1: 0, k: 1, scale: 1 }, width: 1, height: 1, country: '', districts: { Bogura: { bn: 'বগুড়া', d: '', c: [0, 0] as [number, number] } } } };
+  const fig = (over: Record<string, unknown> = {}) => ({
+    id: 'fig1.1',
+    kind: 'map',
+    title: 'মানচিত্র',
+    caption: 'ক্যাপশন',
+    placements: [{ lesson: '1.1', after: 'c1.1.1' }],
+    basemap: 'bd',
+    regions: [{ name: 'পুণ্ড্র', facts: ['f1.1.01'], districts: ['Bogura'], color: 1 }],
+    markers: [],
+    ...over,
+  });
+  const run = (f: unknown) => messages(raw(lesson(), { figures: { 'figures.yaml': { figures: [f] } }, basemaps }));
+
+  it('accepts a valid map', () => {
+    expect(run(fig())).toEqual([]);
+  });
+
+  it('checks placements, facts, districts and the basemap', () => {
+    const m = run(fig({ placements: [{ lesson: '1.1', after: 'c1.1.9' }], regions: [{ name: 'পুণ্ড্র', facts: ['f1.1.77'], districts: ['Dhaka'], color: 1 }] }));
+    expect(m).toContain('placed after c1.1.9, which is not a chunk of lesson 1.1');
+    expect(m).toContain('"পুণ্ড্র" links unknown fact f1.1.77');
+    expect(m).toContain('"পুণ্ড্র": district Dhaka is not in basemap bd');
+    expect(run(fig({ basemap: 'nope' }))).toContain('unknown basemap nope');
+  });
+
+  it('requires timeline events in order', () => {
+    const t = { id: 'fig1.2', kind: 'timeline', title: 'সময়', caption: 'ক', placements: [{ lesson: '1.1', after: 'c1.1.1' }],
+      events: [{ year: 1352, when: '১৩৫২', label: 'খ', facts: ['f1.1.01'] }, { year: -1500, when: 'খ্রিস্টপূর্ব ১৫০০', label: 'ক', facts: ['f1.1.01'] }] };
+    expect(run(t)).toContain('"ক" (-1500) is out of order');
+  });
+});
+
 describe('repository content', () => {
   it('validates with no issues', () => {
     const root = fileURLToPath(new URL('../../../content', import.meta.url));

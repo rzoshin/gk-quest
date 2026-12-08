@@ -37,11 +37,11 @@ facts:
       - { doc: D01, page: 43, heading: 'নরগোষ্ঠী (Race)' }
   - id: f1.2.02
     kind: term
-    statement: 'ইংরেজি Nation শব্দটি উদ্ভূত হয়েছে ল্যাটিন Nation বা Natus থেকে যার অর্থ Born বা জন্ম।'
+    statement: 'ইংরেজি Nation শব্দটি উদ্ভূত হয়েছে ল্যাটিন natio বা natus থেকে যার অর্থ Born বা জন্ম।'
     prompt: 'Nation শব্দের মূল ল্যাটিন শব্দের অর্থ কী?'
     answer: 'Born বা জন্ম'
+    note: 'D01 p44 writes the Latin as "Nation বা Natus". Ruling R21 corrects it to natio.'
     flags: [R21]
-    quiz: false
     sources:
       - { doc: D01, page: 44, heading: 'জাতি (Nation)' }
   - id: f1.2.03

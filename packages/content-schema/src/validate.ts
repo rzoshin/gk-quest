@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { Flag, Lesson, Module, PastQuestion, type Source } from './schema.ts';
+import { Figure, Flag, Lesson, Module, PastQuestion, type Basemap, type Source } from './schema.ts';
 
 export interface SourceDoc {
   id: string;
@@ -18,6 +18,10 @@ export interface RawContent {
   lessons: Record<string, unknown>;
   flags: Record<string, unknown>;
   pastQuestions: Record<string, unknown>;
+  /** modules/<dir>/figures.yaml files. */
+  figures?: Record<string, unknown>;
+  /** Projected basemaps from content/geo, keyed by name. */
+  basemaps?: Record<string, Basemap>;
   /** YAML files the loader did not recognise; each is reported as an issue. */
   unrecognized?: string[];
 }
@@ -27,6 +31,7 @@ export interface ContentBundle {
   lessons: Lesson[];
   flags: Flag[];
   pastQuestions: PastQuestion[];
+  figures: Figure[];
 }
 
 /** Parses the source index (tab-separated: id, page count, file name). */
@@ -69,6 +74,7 @@ export function validateContent(raw: RawContent, sources: SourceDoc[]): { bundle
     lessons: parseAll(Lesson, raw.lessons, issues),
     flags: parseAll(Flag, raw.flags, issues, list('flags')),
     pastQuestions: parseAll(PastQuestion, raw.pastQuestions, issues, list('pastQuestions')),
+    figures: parseAll(Figure, raw.figures ?? {}, issues, list('figures')),
   };
 
   for (const f of raw.unrecognized ?? []) issues.push({ file: f, message: 'YAML file in an unrecognised place; it was not validated' });
@@ -182,6 +188,32 @@ export function validateContent(raw: RawContent, sources: SourceDoc[]): { bundle
     for (const f of pq.facts) {
       if (factLesson.get(f) === undefined) issues.push({ file, message: `${pq.id} links unknown fact ${f}` });
       else if (factLesson.get(f) !== pq.lesson) issues.push({ file, message: `${pq.id} links ${f}, which is not in lesson ${pq.lesson}` });
+    }
+  }
+
+  for (const fig of bundle.figures) {
+    const file = `figure ${fig.id}`;
+    unique(fig.id, file);
+    for (const p of fig.placements) {
+      const l = lessonsById.get(p.lesson);
+      if (!l) issues.push({ file, message: `placed in unknown lesson ${p.lesson}` });
+      else if (!l.chunks.some((c) => c.id === p.after)) issues.push({ file, message: `placed after ${p.after}, which is not a chunk of lesson ${p.lesson}` });
+    }
+    const elements: { name: string; facts: string[] }[] = fig.kind === 'map' ? [...fig.regions, ...fig.markers] : fig.events.map((e) => ({ name: e.label, facts: e.facts }));
+    for (const el of elements) {
+      for (const f of el.facts) if (factLesson.get(f) === undefined) issues.push({ file, message: `"${el.name}" links unknown fact ${f}` });
+    }
+    if (fig.kind === 'map') {
+      const base = raw.basemaps?.[fig.basemap];
+      if (!base) issues.push({ file, message: `unknown basemap ${fig.basemap}` });
+      else
+        for (const r of fig.regions)
+          for (const d of [...r.districts, ...(r.labelAt ? [r.labelAt] : [])]) if (!base.districts[d]) issues.push({ file, message: `"${r.name}": district ${d} is not in basemap ${fig.basemap}` });
+    } else {
+      fig.events.forEach((e, i) => {
+        const prev = fig.events[i - 1];
+        if (prev && e.year < prev.year) issues.push({ file, message: `"${e.label}" (${e.year}) is out of order` });
+      });
     }
   }
 

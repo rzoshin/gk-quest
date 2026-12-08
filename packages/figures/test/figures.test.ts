@@ -1,0 +1,57 @@
+import { fileURLToPath } from 'node:url';
+import { validateContent, type MapFigure, type TimelineFigure } from '@gk-quest/content-schema';
+import { loadContent } from '@gk-quest/content-schema/load';
+import { describe, expect, it } from 'vitest';
+import { mapLegend, project, renderMap, renderTimeline } from '../src/index.ts';
+
+const root = fileURLToPath(new URL('../../../content', import.meta.url));
+const { raw, sources } = loadContent(root);
+const { bundle } = validateContent(raw, sources);
+const base = raw.basemaps!['bd-districts']!;
+const map = bundle.figures.find((f): f is MapFigure => f.kind === 'map')!;
+const timeline = bundle.figures.find((f): f is TimelineFigure => f.kind === 'timeline')!;
+
+describe('renderMap', () => {
+  it('draws every district, the region labels and the attribution', () => {
+    const svg = renderMap(map, base);
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg.match(/<path /g)!.length).toBeGreaterThanOrEqual(Object.keys(base.districts).length + 1);
+    for (const r of map.regions) expect(svg).toContain(`>${r.name}<`);
+    for (const m of map.markers) expect(svg).toContain(`>${m.name}<`);
+    expect(svg).toContain('geoBoundaries');
+  });
+
+  it('marks regions that show a disputed fact', () => {
+    const r = map.regions[0]!;
+    const svg = renderMap(map, base, { disputed: new Set([r.facts[0]!]) });
+    expect(svg).toContain(`${r.name} ⚑`);
+    expect(mapLegend(map, { disputed: new Set([r.facts[0]!]) })[0]!.disputed).toBe(true);
+  });
+
+  it('projects places to the right side of the country', () => {
+    const [xDhaka] = project(base, 90.4, 23.8);
+    const [xTamluk] = project(base, 87.92, 22.3);
+    expect(xTamluk).toBeLessThan(xDhaka);
+  });
+
+  it('escapes text', () => {
+    const svg = renderMap({ ...map, title: 'a<b>&"' }, base);
+    expect(svg).toContain('a&lt;b&gt;&amp;&quot;');
+  });
+});
+
+describe('renderTimeline', () => {
+  it('lists every event in order with era headings', () => {
+    const html = renderTimeline(timeline);
+    const pos = timeline.events.map((e) => html.indexOf(e.label.replace(/"/g, '&quot;')));
+    expect(pos.every((p) => p > 0)).toBe(true);
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
+    expect(html).toContain('খ্রিস্টপূর্ব যুগ');
+  });
+
+  it('marks disputed events', () => {
+    const e = timeline.events[0]!;
+    expect(renderTimeline(timeline, { disputed: new Set(e.facts) })).toContain('মতভেদ আছে');
+    expect(renderTimeline(timeline)).not.toContain('মতভেদ আছে');
+  });
+});

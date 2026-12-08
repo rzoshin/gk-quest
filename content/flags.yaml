@@ -104,11 +104,12 @@ flags:
       - { text: 'Separated', doc: D27, page: 116 }
   - code: C17
     title: Aryan homeland
-    status: open
+    status: ruled
     claims:
       - { text: 'ককেশীয় অঞ্চল', doc: D01, page: 38 }
       - { text: 'ককেশীয় অঞ্চল', doc: D01, page: 42 }
       - { text: 'ইউরোপের ইউরাল পর্বতের দক্ষিণের তৃণভূমি এলাকা', doc: D01, page: 39 }
+    ruling: { decision: 'Teach both homelands as the slides give them; the homeland is not quizzed.', date: 2026-12-08 }
   - code: C18
     title: Widow Remarriage Act 1856
     status: open
@@ -118,24 +119,27 @@ flags:
       - { text: 'Drafted under Dalhousie, signed by Canning', doc: D08, page: 71 }
   - code: C19
     title: Where the Austric people came from
-    status: open
+    status: ruled
     claims:
       - { text: 'অস্ট্রেলিয়া-ইন্দোনেশিয়া থেকে বাংলায় প্রবেশ করে', doc: D01, page: 23 }
       - { text: 'ইন্দোচীন থেকে বাংলায় প্রবেশ করে', doc: D01, page: 42 }
       - { text: 'ইন্দোচীন (দক্ষিণ-পূর্ব এশিয়া) থেকে; আদিনিবাস: ইন্দোচীন', doc: D26, page: 19 }
+    ruling: { decision: 'Use ইন্দোচীন (D01 p42, D26 p19); D01 p23 is noted on the card.', date: 2026-12-08 }
   - code: C20
     title: Where Tamralipta lay relative to Harikela
-    status: open
+    status: ruled
     claims:
       - { text: 'হরিকেলের উত্তরে অবস্থিত ছিল তাম্রলিপ্ত জনপদ', doc: D01, page: 77 }
       - { text: 'হরিকেলের দক্ষিণে অবস্থিত বলে ধারণা করা হলেও, বর্তমান মেদিনীপুর জেলার তমলুকই ছিল এর প্রাণকেন্দ্র', doc: D26, page: 51 }
+    ruling: { decision: 'Drop the direction; keep only that Tamralipta''s centre was Tamluk in Medinipur.', date: 2026-12-08 }
   - code: R1
     title: Fa-Hien's visit date
-    status: open
+    status: ruled
     claims:
       - { text: '309/301 CE', doc: D02, page: 61 }
       - { text: '৩৮০–৪১৪ খ্রিস্টাব্দ', doc: D27, page: 10 }
     reference: c. 399–412 CE, under Chandragupta II
+    ruling: { decision: 'Teach D27''s 380–414 with a note that standard references give c. 399–412; not quizzed.', date: 2026-12-08 }
   - code: R2
     title: Amartya Sen's role at Nalanda
     status: open
@@ -229,34 +233,39 @@ flags:
     reference: Usually France (1954)
   - code: R17
     title: Hiuen Tsang's book
-    status: open
+    status: ruled
     claims:
       - { text: 'গ্রন্থ: সিদ্ধি', doc: D27, page: 10 }
     reference: Si-Yu-Ki (সি-ইউ-কি), the record of his travels
+    ruling: { decision: 'Correct the title to সি-ইউ-কি and note the slide''s spelling.', date: 2026-12-08 }
   - code: R18
     title: Languages listed as Aryan
-    status: open
+    status: ruled
     claims:
       - { text: 'ভাষা: ল্যাটিন, হিব্রু, জার্মান', doc: D01, page: 39 }
     reference: Latin and German are Indo-European; Hebrew is a Semitic language
+    ruling: { decision: 'Drop Hebrew; keep Latin and German.', date: 2026-12-08 }
   - code: R19
     title: Aryans destroying the Indus cities
-    status: open
+    status: ruled
     claims:
       - { text: 'বহিরাগত আর্যরা ১৫০০ খ্রিস্টপূর্বে দ্রাবিড়গণ দ্বারা নির্মিত সিন্ধুসভ্যতার নগরসমূহ ধ্বংস করে', doc: D01, page: 40 }
     reference: The Aryan-invasion account of the Indus cities' end is no longer the accepted view; decline is usually tied to climate and river changes
+    ruling: { decision: 'Keep as the older view, with a note on the current view; not quizzed.', date: 2026-12-08 }
   - code: R20
     title: Names of the five kings of the Vanga kingdom
-    status: open
+    status: ruled
     claims:
       - { text: 'ধর্মাদীপ্ত, দ্বাদশাদীপ্ত, সুধন্যাদীপ্ত, গোপচন্দ্র এবং সমাচার দেব', doc: D26, page: 36 }
     reference: Usually spelled ধর্মাদিত্য, দ্বাদশাদিত্য, সুধন্যাদিত্য (-আদিত্য, not -দীপ্ত)
+    ruling: { decision: 'Use the usual spelling with -আদিত্য.', date: 2026-12-08 }
   - code: R21
     title: Latin root of "Nation"
-    status: open
+    status: ruled
     claims:
       - { text: 'ল্যাটিন Nation বা Natus', doc: D01, page: 44 }
     reference: The Latin words are natio and natus
+    ruling: { decision: 'Correct the Latin to natio বা natus.', date: 2026-12-08 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -299,7 +308,8 @@ flags:
       - { text: '"24 November 2026", likely 2024', doc: D13, page: 87 }
   - code: U9
     title: Capital of Nabya
-    status: open
+    status: ruled
     claims:
       - { text: 'নাব্য: ... রাজধানী ছিল- বরিশাল, যা রাজা ত্রৈলোক্যচন্দ্রের নামানুসারে চন্দ্রদ্বীপ নামে পরিচিত', doc: D01, page: 53 }
     reference: Calling a modern district the capital is unclear; D26 p38 says present-day Barishal was the core of Chandradwip, not a capital
+    ruling: { decision: 'Follow D26 p38: present-day Barishal was the core of Chandradwip, not a capital.', date: 2026-12-08 }
