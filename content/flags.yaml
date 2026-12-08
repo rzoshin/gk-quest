@@ -132,6 +132,19 @@ flags:
       - { text: 'হরিকেলের উত্তরে অবস্থিত ছিল তাম্রলিপ্ত জনপদ', doc: D01, page: 77 }
       - { text: 'হরিকেলের দক্ষিণে অবস্থিত বলে ধারণা করা হলেও, বর্তমান মেদিনীপুর জেলার তমলুকই ছিল এর প্রাণকেন্দ্র', doc: D26, page: 51 }
     ruling: { decision: 'Drop the direction; keep only that Tamralipta''s centre was Tamluk in Medinipur.', date: 2026-12-08 }
+  - code: C21
+    title: Last Hindu king of Bengal
+    status: open
+    claims:
+      - { text: 'লক্ষণ সেন', doc: D02, page: 147 }
+      - { text: 'কেশব সেন (অপশনে না থাকলে লক্ষণ সেন)', doc: D26, page: 126 }
+  - code: C22
+    title: End of the Sena dynasty
+    status: open
+    claims:
+      - { text: 'সেন বংশ ১০৬১–১২০৪', doc: D26, page: 126 }
+      - { text: 'লক্ষ্মণ সেন ruled ১১৭৮–১২০৫', doc: D02, page: 154 }
+      - { text: 'লক্ষণ সেন ruled ১১৭৮–১২০৫', doc: D26, page: 122 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -266,6 +279,39 @@ flags:
       - { text: 'ল্যাটিন Nation বা Natus', doc: D01, page: 44 }
     reference: The Latin words are natio and natus
     ruling: { decision: 'Correct the Latin to natio বা natus.', date: 2026-12-08 }
+  - code: R22
+    title: Ashoka as founder of Maurya rule in Bengal
+    status: open
+    claims:
+      - { text: 'বাংলায় মৌর্য বংশের প্রতিষ্ঠাতা: অশোক', doc: D02, page: 14 }
+      - { text: 'বাংলায় মৌর্যশাসন প্রতিষ্ঠা করেন অশোক', doc: D26, page: 70 }
+    reference: When Bengal came under the Mauryas is not settled; the Mahasthan inscription is Maurya but undated, so some references credit Chandragupta. Ashoka is the usual guidebook answer (40th BCS).
+  - code: R23
+    title: Samudragupta's title for poetry
+    status: open
+    claims:
+      - { text: 'কথিরাজ', doc: D02, page: 60 }
+      - { text: 'কথিরাজ', doc: D26, page: 84 }
+    reference: The title on the Allahabad pillar is Kaviraja (কবিরাজ)
+  - code: R24
+    title: Shilabhadra called "মহাবীর"
+    status: open
+    claims:
+      - { text: 'নালন্দা মহাবিহারের আচার্য ছিলেন: মহাবীর শীলভদ্র', doc: D02, page: 114 }
+    reference: The Nalanda abbot was Shilabhadra (শীলভদ্র); Mahavira is the Jain tirthankara
+  - code: R25
+    title: Pala capital
+    status: open
+    claims:
+      - { text: 'রাজধানী: পাটলিপুত্র; ধর্মপালের আমলে রাজধানী: পাহাড়পুর', doc: D26, page: 125 }
+      - { text: 'পাল- রাজধানী পাটলিপুত্র', doc: D26, page: 62 }
+    reference: Pala seats are usually given as Gauda, Mudgagiri (Munger, D02 p113) and Ramavati (D02 p128); Paharpur was the Somapura vihara, not a capital
+  - code: R26
+    title: King of Gauda after Shashanka
+    status: open
+    claims:
+      - { text: 'শশাংকের মৃত্যুর পর গৌড়ের রাজা হন- হর্ষবর্ধন', doc: D26, page: 93 }
+    reference: Standard accounts say his son Manava ruled briefly, after which Gauda passed to Bhaskaravarman of Kamarupa and Harsha's sphere
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -313,3 +359,19 @@ flags:
       - { text: 'নাব্য: ... রাজধানী ছিল- বরিশাল, যা রাজা ত্রৈলোক্যচন্দ্রের নামানুসারে চন্দ্রদ্বীপ নামে পরিচিত', doc: D01, page: 53 }
     reference: Calling a modern district the capital is unclear; D26 p38 says present-day Barishal was the core of Chandradwip, not a capital
     ruling: { decision: 'Follow D26 p38: present-day Barishal was the core of Chandradwip, not a capital.', date: 2026-12-08 }
+  - code: U10
+    title: Matsyanyayam "under Tamrapala"
+    status: open
+    claims:
+      - { text: 'মাৎস্যন্যায় ঘটে— তাম্রপাল শাসনামলে', doc: D02, page: 98 }
+  - code: U11
+    title: Last Pala ruler
+    status: open
+    claims:
+      - { text: 'শেষ শাসক: মদন পাল/রামপাল', doc: D02, page: 104 }
+      - { text: 'শেষ শাসক: মদন পাল/রামপাল', doc: D26, page: 125 }
+  - code: U12
+    title: South-east dynasties "নাস, রাড"
+    status: open
+    claims:
+      - { text: 'খড়গ, দেব, চন্দ্র, বর্ম, নাস, রাড নামক নানা রাজবংশ', doc: D26, page: 111 }

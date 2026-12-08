@@ -64,7 +64,8 @@ test('take a drill and see the score', async ({ page }) => {
 test('explore shows the map and the timeline', async ({ page }) => {
   await page.goto('/explore');
   await expect(page.getByRole('img', { name: /প্রাচীন বাংলার জনপদ/ })).toBeVisible();
-  await expect(page.getByRole('list', { name: /সময়রেখা/ })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'মডিউল ১ এর সময়রেখা' })).toBeVisible();
+  await expect(page.getByRole('list', { name: /রাজবংশ: সময়রেখা/ })).toBeVisible();
   await noSeriousA11yIssues(page);
 });
 
