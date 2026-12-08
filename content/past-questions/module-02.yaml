@@ -1,0 +1,27 @@
+# Past BCS questions on module 2, as listed in the lecture slides (D26 p6, p7, p11).
+# Each links to the lesson and fact cards that answer it (the "exam lens").
+pastQuestions:
+  - id: pq-40-maurya-bengal
+    exam: { bcs: 40, kind: prelim }
+    question: 'প্রাচীন বাংলায় মৌর্য শাসন এর প্রতিষ্ঠাতা কে?'
+    source: { doc: D26, page: 6, heading: ৪০ তম বিসিএস }
+    lesson: '2.2'
+    facts: [f2.2.12]
+  - id: pq-41-sena-last
+    exam: { bcs: 41, kind: prelim }
+    question: 'বাংলায় সেন বংশের শেষ শাসনকর্তা কে ছিলেন?'
+    source: { doc: D26, page: 7, heading: ৪১ বিসিএস }
+    lesson: '2.8'
+    facts: [f2.8.25]
+  - id: pq-41-matsyanyayam
+    exam: { bcs: 41, kind: prelim }
+    question: 'মাৎস্যন্যায় বাংলার কোন সময়কাল নির্দেশ করে?'
+    source: { doc: D26, page: 7, heading: ৪১ বিসিএস }
+    lesson: '2.5'
+    facts: [f2.5.03, f2.5.01]
+  - id: pq-46-somapura
+    exam: { bcs: 46, kind: prelim }
+    question: 'পাহাড়পুরের ''সোমপুর মহাবিহার'' বাংলার কোন শাসন আমলের স্থাপত্য কীর্তির নিদর্শন?'
+    source: { doc: D26, page: 11, heading: ৪৬ বিসিএস }
+    lesson: '2.6'
+    facts: [f2.6.12]
