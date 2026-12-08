@@ -20,6 +20,7 @@ The web app is in `apps/web` (see its README). Content format: [docs/content.md]
 pnpm install
 pnpm --filter @gk-quest/web dev      # http://localhost:3000
 pnpm --filter @gk-quest/web build    # STATIC_EXPORT=1 for a static site in apps/web/out
+# .github/workflows/pages.yml publishes it to https://rzoshin.github.io/gk-quest/ on every push to main.
 ```
 
 ## Ground rules
