@@ -10,7 +10,7 @@ const at = (i: number): MasteryState => MASTERY_STATES[Math.max(0, Math.min(MAST
 
 export interface MasteryInput {
   current: MasteryState;
-  answer: Pick<Answer, 'correct' | 'confidence' | 'context'>;
+  answer: Pick<Answer, 'correct' | 'confidence' | 'context' | 'quickRecall'>;
   /** Days since the previous scheduled review; null for the first one. */
   elapsedDays: number | null;
   /** Distinct question types passed, including this answer if it passed. */
@@ -25,8 +25,10 @@ export interface MasteryInput {
  */
 export function nextMastery(input: MasteryInput): MasteryState {
   const { current, answer, elapsedDays, formatsPassed, recentLapses } = input;
+  // The first answer only marks the card as seen; it cannot also count as the Quick Recall pass.
+  if (current === 'not_started') return 'learning';
   const lapse = !answer.correct || answer.confidence === 'guessed';
-  const base: MasteryState = current === 'not_started' ? 'learning' : current;
+  const base: MasteryState = current;
 
   if (lapse) return at(Math.max(rank('learning'), rank(base) - 1));
 
@@ -34,7 +36,7 @@ export function nextMastery(input: MasteryInput): MasteryState {
   const days = elapsedDays ?? 0;
   switch (base) {
     case 'learning':
-      return answer.context === 'lesson' ? 'understood' : base;
+      return answer.context === 'lesson' && answer.quickRecall === true ? 'understood' : base;
     case 'understood':
       return elapsedDays !== null && days >= RECALLING_MIN_DAYS ? 'recalling' : base;
     case 'recalling':

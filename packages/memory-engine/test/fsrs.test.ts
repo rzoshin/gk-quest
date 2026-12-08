@@ -36,7 +36,7 @@ describe('FSRS adapter (ts-fsrs)', () => {
     const scheduler = await createFsrsScheduler();
     let st = markSeen(newCardState('f1'));
     let now = day(0);
-    st = applyAnswer({ state: st, answer: ans({ context: 'lesson' }), now, scheduler, firstInSession: true }).state;
+    st = applyAnswer({ state: st, answer: ans({ context: 'lesson', quickRecall: true }), now, scheduler, firstInSession: true }).state;
     expect(st.mastery).toBe('understood');
     for (let i = 0; i < 6 && st.mastery !== 'mastered'; i++) {
       now = new Date(Math.max(st.dueAt!.getTime(), now.getTime() + DAY_MS));
@@ -54,5 +54,10 @@ describe('FSRS adapter storage round-trip', () => {
     const stored = JSON.parse(JSON.stringify(m));
     expect(() => s.review(stored, Grade.Good, day(5), 0.9)).not.toThrow();
     expect(s.recall(stored, day(5))).toBeGreaterThan(0);
+  });
+  it('always prepares the retentions applyAnswer uses and rejects an empty list', async () => {
+    const s = await createFsrsScheduler({ retentions: [0.9] });
+    expect(() => s.review(s.init(day(0)), Grade.Good, day(0), 0.95)).not.toThrow();
+    await expect(createFsrsScheduler({ retentions: [] })).rejects.toThrow();
   });
 });

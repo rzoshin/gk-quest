@@ -29,7 +29,7 @@ export function buildVault(cards: readonly CardState[], confusions: readonly Con
   for (const e of confusions) {
     if (e.factId === e.chosenFactId) continue;
     const [a, b] = [e.factId, e.chosenFactId].sort() as [string, string];
-    const key = `${a}|${b}`;
+    const key = JSON.stringify([a, b]);
     const pair = counts.get(key) ?? { a, b, count: 0 };
     pair.count += 1;
     counts.set(key, pair);

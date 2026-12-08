@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { nextMastery, type MasteryInput } from '../src/mastery.ts';
+import { masteryRank, nextMastery, type MasteryInput } from '../src/mastery.ts';
+import { MASTERY_STATES } from '../src/types.ts';
 
 const base = (over: Partial<MasteryInput>): MasteryInput => ({
   current: 'learning',
@@ -12,11 +13,12 @@ const base = (over: Partial<MasteryInput>): MasteryInput => ({
 
 describe('nextMastery', () => {
   it('reaches understood only through lesson Quick Recall', () => {
-    expect(nextMastery(base({ answer: { correct: true, confidence: 'unsure', context: 'lesson' } }))).toBe('understood');
+    expect(nextMastery(base({ answer: { correct: true, confidence: 'unsure', context: 'lesson', quickRecall: true } }))).toBe('understood');
+    expect(nextMastery(base({ answer: { correct: true, confidence: 'sure', context: 'lesson' } }))).toBe('learning');
     expect(nextMastery(base({ answer: { correct: true, confidence: 'sure', context: 'quest' } }))).toBe('learning');
   });
   it('first answer on an unseen card starts at learning', () => {
-    expect(nextMastery(base({ current: 'not_started', answer: { correct: true, confidence: 'sure', context: 'lesson' } }))).toBe('understood');
+    expect(nextMastery(base({ current: 'not_started', answer: { correct: true, confidence: 'sure', context: 'lesson', quickRecall: true } }))).toBe('learning');
     expect(nextMastery(base({ current: 'not_started', answer: { correct: false, confidence: 'sure', context: 'lesson' } }))).toBe('learning');
   });
   it('needs a 1-day gap for recalling', () => {
@@ -39,5 +41,10 @@ describe('nextMastery', () => {
     expect(nextMastery(base({ current: 'retained', answer: { correct: false, confidence: 'sure', context: 'review' } }))).toBe('recalling');
     expect(nextMastery(base({ current: 'mastered', answer: { correct: true, confidence: 'guessed', context: 'review' } }))).toBe('retained');
     expect(nextMastery(base({ current: 'learning', answer: { correct: false, confidence: 'sure', context: 'review' } }))).toBe('learning');
+  });
+  it('ranks mastery states in order', () => {
+    expect(MASTERY_STATES.map(masteryRank)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(masteryRank('not_started')).toBe(0);
+    expect(masteryRank('mastered')).toBe(5);
   });
 });

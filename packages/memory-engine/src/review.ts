@@ -1,7 +1,7 @@
 import { intervalFactor, isLapse, toGrade } from './grading.ts';
 import { nextMastery } from './mastery.ts';
 import type { MemoryScheduler } from './scheduler.ts';
-import { DAY_MS, type Answer, type CardState, type ExamSettings, type Grade } from './types.ts';
+import { DAY_MS, toDate, type Answer, type CardState, type ExamSettings, type Grade } from './types.ts';
 
 export const DEFAULT_RETENTION = 0.9;
 export const EXAM_FINAL_RETENTION = 0.95;
@@ -31,10 +31,22 @@ export function markSeen(state: CardState): CardState {
   return state.mastery === 'not_started' ? { ...state, mastery: 'learning' } : state;
 }
 
+/** Card state reloaded from JSON or a database has ISO-string dates; this restores Dates. */
+export function reviveCardState(state: CardState): CardState {
+  return {
+    ...state,
+    dueAt: toDate(state.dueAt as Date | string | null),
+    lastReviewAt: toDate(state.lastReviewAt as Date | string | null),
+  };
+}
+
+/**
+ * 0.95 from 14 days before the exam until the end of exam day (examDate is the day's start), else 0.9.
+ */
 export function desiredRetention(now: Date, exam?: ExamSettings): number {
   if (!exam) return DEFAULT_RETENTION;
-  const daysLeft = (exam.examDate.getTime() - now.getTime()) / DAY_MS;
-  return daysLeft >= 0 && daysLeft <= EXAM_FINAL_DAYS ? EXAM_FINAL_RETENTION : DEFAULT_RETENTION;
+  const daysLeft = (toDate(exam.examDate as Date | string).getTime() - now.getTime()) / DAY_MS;
+  return daysLeft > -1 && daysLeft <= EXAM_FINAL_DAYS ? EXAM_FINAL_RETENTION : DEFAULT_RETENTION;
 }
 
 export interface ReviewInput {
@@ -61,12 +73,14 @@ export interface ReviewOutcome {
  * Applies one answer to a card. Pure: returns new state and never mutates input.
  */
 export function applyAnswer(input: ReviewInput): ReviewOutcome {
-  const { state, answer, now, scheduler, firstInSession, exam } = input;
+  const { answer, now, scheduler, firstInSession, exam } = input;
+  const state = reviveCardState(input.state);
   const requeueAfter = answer.correct ? null : REQUEUE_AFTER;
 
-  if (!firstInSession) {
-    // Practice repeat inside a session: no schedule or mastery change.
-    return { state, grade: null, requeueAfter, becameLeech: false };
+  // Practice repeats, and answers older than the card's last review (late or redelivered events),
+  // never move the schedule.
+  if (!firstInSession || (state.lastReviewAt !== null && now.getTime() <= state.lastReviewAt.getTime())) {
+    return { state: input.state, grade: null, requeueAfter, becameLeech: false };
   }
 
   const grade = toGrade(answer);
@@ -79,7 +93,8 @@ export function applyAnswer(input: ReviewInput): ReviewOutcome {
   let dueAt = scheduled.dueAt;
   const factor = intervalFactor(answer);
   if (factor !== 1) dueAt = new Date(now.getTime() + (dueAt.getTime() - now.getTime()) * factor);
-  if (exam && now < exam.examDate && dueAt > exam.examDate) dueAt = new Date(exam.examDate);
+  const examDate = exam ? toDate(exam.examDate as Date | string) : null;
+  if (examDate && now < examDate && dueAt > examDate) dueAt = new Date(examDate);
 
   const elapsedDays = state.lastReviewAt ? (now.getTime() - state.lastReviewAt.getTime()) / DAY_MS : null;
   const passed = answer.correct && answer.confidence !== 'guessed';

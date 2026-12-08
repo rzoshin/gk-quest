@@ -7,7 +7,7 @@ describe('applyAnswer', () => {
   it('does not mutate the input state', () => {
     const state = markSeen(newCardState('f1'));
     const frozen = structuredClone(state);
-    applyAnswer({ state, answer: ans({ context: 'lesson' }), now: day(0), scheduler: fakeScheduler, firstInSession: true });
+    applyAnswer({ state, answer: ans({ context: 'lesson', quickRecall: true }), now: day(0), scheduler: fakeScheduler, firstInSession: true });
     expect(state).toEqual(frozen);
   });
 
@@ -16,7 +16,7 @@ describe('applyAnswer', () => {
     expect(s.mastery).toBe('learning');
     const step = (d: number, over = {}) =>
       (s = applyAnswer({ state: s, answer: ans(over), now: day(d), scheduler: fakeScheduler, firstInSession: true }).state);
-    step(0, { context: 'lesson' });
+    step(0, { context: 'lesson', quickRecall: true });
     expect(s.mastery).toBe('understood');
     step(1);
     expect(s.mastery).toBe('recalling');
@@ -71,5 +71,30 @@ describe('applyAnswer', () => {
     expect(desiredRetention(day(0), { examDate: day(30) })).toBe(0.9);
     expect(desiredRetention(day(20), { examDate: day(30) })).toBe(0.95);
     expect(desiredRetention(day(31), { examDate: day(30) })).toBe(0.9);
+  });
+  it('accepts card state reloaded from JSON with string dates', () => {
+    let s = markSeen(newCardState('f1'));
+    s = applyAnswer({ state: s, answer: ans({ context: 'lesson', quickRecall: true }), now: day(0), scheduler: fakeScheduler, firstInSession: true }).state;
+    const reloaded = JSON.parse(JSON.stringify(s));
+    const out = applyAnswer({ state: reloaded, answer: ans(), now: day(2), scheduler: fakeScheduler, firstInSession: true });
+    expect(out.state.mastery).toBe('recalling');
+    expect(out.state.dueAt).toBeInstanceOf(Date);
+  });
+
+  it('ignores an answer older than the last review (late or redelivered event)', () => {
+    let s = markSeen(newCardState('f1'));
+    s = applyAnswer({ state: s, answer: ans(), now: day(5), scheduler: fakeScheduler, firstInSession: true }).state;
+    const late = applyAnswer({ state: s, answer: ans({ correct: false }), now: day(3), scheduler: fakeScheduler, firstInSession: true });
+    expect(late.grade).toBeNull();
+    expect(late.state).toBe(s);
+    const dup = applyAnswer({ state: s, answer: ans({ correct: false }), now: day(5), scheduler: fakeScheduler, firstInSession: true });
+    expect(dup.state.lapses).toBe(0);
+  });
+
+  it('keeps exam retention for the whole exam day and accepts a string exam date', () => {
+    const exam = { examDate: day(10) };
+    expect(desiredRetention(new Date(day(10).getTime() + 15 * 3600_000), exam)).toBe(0.95);
+    expect(desiredRetention(day(11), exam)).toBe(0.9);
+    expect(desiredRetention(day(5), { examDate: day(10).toISOString() as unknown as Date })).toBe(0.95);
   });
 });

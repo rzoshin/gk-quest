@@ -28,7 +28,7 @@ export type QuestionType =
   | 'identify_person'
   | 'confusion_pair';
 
-/** Where an answer was given. Quick Recall inside a lesson is the only route to "understood". */
+/** Where an answer was given. Quick Recall (quickRecall: true) inside a lesson is the only route to "understood". */
 export type AnswerContext = 'lesson' | 'quest' | 'review' | 'arena' | 'exam';
 
 export interface Answer {
@@ -37,6 +37,8 @@ export interface Answer {
   latencyMs: number;
   questionType: QuestionType;
   context: AnswerContext;
+  /** True for the lesson's Quick Recall check, the only answer that can move a card to "understood". */
+  quickRecall?: boolean;
   /** The fact the learner's chosen wrong option belongs to, when known (feeds confusion pairs). */
   chosenFactId?: string;
 }
@@ -71,3 +73,11 @@ export interface ExamSettings {
 }
 
 export const DAY_MS = 86_400_000;
+
+/** Dates reloaded from JSON or a database arrive as ISO strings; accept both. */
+export function toDate(v: Date | string): Date;
+export function toDate(v: Date | string | null | undefined): Date | null;
+export function toDate(v: Date | string | null | undefined): Date | null {
+  if (v === null || v === undefined) return null;
+  return v instanceof Date ? v : new Date(v);
+}

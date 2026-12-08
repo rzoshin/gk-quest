@@ -23,6 +23,17 @@ describe('buildVault', () => {
   });
 });
 
+describe('buildVault keys', () => {
+  it('keeps pairs apart even when ids contain the old delimiter', () => {
+    const v = buildVault([], [
+      { factId: 'a|b', chosenFactId: 'c' },
+      { factId: 'a|b', chosenFactId: 'c' },
+      { factId: 'a', chosenFactId: 'b|c' },
+    ]);
+    expect(v.confusionPairs).toEqual([{ a: 'a|b', b: 'c', count: 2 }]);
+  });
+});
+
 describe('mastery roll-up', () => {
   it('weights recall by format coverage', () => {
     expect(lessonMastery([])).toBe(0);

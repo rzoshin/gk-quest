@@ -1,11 +1,12 @@
 import { DefaultScheduler } from 'ts-fsrs';
+import { DEFAULT_RETENTION, EXAM_FINAL_RETENTION } from './review.ts';
 import type { MemoryScheduler, ScheduleResult } from './scheduler.ts';
 import type { Grade, MemoryState } from './types.ts';
 
 type FsrsScheduler = Awaited<ReturnType<typeof DefaultScheduler>>;
 
 export interface FsrsOptions {
-  /** Retentions that will be requested; a scheduler is prepared for each. Default [0.9, 0.95]. */
+  /** Extra retentions to prepare. 0.9 and 0.95 (used by applyAnswer) are always prepared. Must not be empty if given. */
   retentions?: number[];
   enableFuzz?: boolean;
 }
@@ -15,7 +16,9 @@ export interface FsrsOptions {
  * built per desired retention, because retention is scheduler configuration.
  */
 export async function createFsrsScheduler(options: FsrsOptions = {}): Promise<MemoryScheduler> {
-  const retentions = options.retentions ?? [0.9, 0.95];
+  if (options.retentions && options.retentions.length === 0) throw new Error('retentions must not be empty');
+  // Always prepare the retentions applyAnswer can request, plus any the caller adds.
+  const retentions = [...new Set([DEFAULT_RETENTION, EXAM_FINAL_RETENTION, ...(options.retentions ?? [])])];
   const byRetention = new Map<number, FsrsScheduler>();
   for (const r of retentions) {
     byRetention.set(r, await DefaultScheduler({ desiredRetention: r, enableFuzz: options.enableFuzz ?? false }));
