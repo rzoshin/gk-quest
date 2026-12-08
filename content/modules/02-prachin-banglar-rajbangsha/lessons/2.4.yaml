@@ -28,8 +28,8 @@ chunks:
   - id: c2.4.4
     title: 'বিতর্কিত দাবিগুলো'
     body: |
-      স্লাইডে শশাঙ্ককে প্রাচীন বাংলার প্রথম সার্বভৌম শাসক বলা হয়েছে, এবং বলা হয়েছে তিনি বঙ্গাব্দ চালু করেন। দুটি দাবিই অন্য লেকচারের সঙ্গে মেলে না, তাই এগুলো মালিকের রায়ের অপেক্ষায় এবং কুইজে আসে না।
-      শশাঙ্কের মৃত্যুর পর বাংলায় দেখা দেয় মাৎস্যন্যায়। একটি স্লাইড বলে তাঁর পর গৌড়ের রাজা হন হর্ষবর্ধন; এটিও যাচাইয়ের অপেক্ষায়।
+      শশাঙ্ককে প্রাচীন বাংলার প্রথম স্বাধীন সার্বভৌম রাজা বলা হয়। (সমগ্র বাংলা প্রথম এক করার কৃতিত্ব সাধারণত ইলিয়াস শাহকে দেওয়া হয়।) D02 বলে তিনি বঙ্গাব্দ চালু করেন, তবে পরীক্ষায় প্রচলিত উত্তর সম্রাট আকবর।
+      শশাঙ্কের মৃত্যুর পর বাংলায় দেখা দেয় মাৎস্যন্যায়। D26 বলে তাঁর পর গৌড়ের রাজা হন হর্ষবর্ধন; প্রচলিত বিবরণে আগে তাঁর পুত্র মানব অল্প সময় রাজত্ব করেন।
     facts: [f2.4.12, f2.4.13, f2.4.14, f2.4.15]
 quickRecall:
   - fact: f2.4.06
@@ -132,10 +132,10 @@ facts:
   - id: f2.4.12
     kind: person
     statement: 'শশাঙ্ককে বাংলার প্রাচীন বাংলার প্রথম সার্বভৌম শাসক বলা হয়। (D02 p89: অবিভক্ত বাংলার প্রথম স্বাধীন রাজা বা সম্রাট— শশাঙ্ক।)'
-    prompt: 'প্রাচীন বাংলার প্রথম সার্বভৌম শাসক বলা হয় কাকে?'
+    prompt: 'প্রাচীন বাংলার প্রথম স্বাধীন সার্বভৌম রাজা বলা হয় কাকে?'
     answer: 'শশাঙ্ক'
     flags: [C9]
-    quiz: false
+    note: 'Ruling C9: Shashanka is taught as the first independent sovereign king; Ilyas Shah as the first to unite all Bengal (module 5).'
     sources:
       - { doc: D02, page: 88, heading: রাজা শশাঙ্ক }
       - { doc: D02, page: 89, heading: রাজা শশাঙ্ক }
@@ -147,6 +147,7 @@ facts:
     answer: 'শশাঙ্ক (৫৯৪ খ্রিস্টাব্দে)'
     flags: [C10]
     quiz: false
+    note: 'Ruling C10: the usual exam answer for the founder of বঙ্গাব্দ is Akbar; the Shashanka view is shown as a note. Not quizzed.'
     sources:
       - { doc: D02, page: 91, heading: শশাঙ্ক }
   - id: f2.4.14
@@ -163,5 +164,6 @@ facts:
     answer: 'হর্ষবর্ধন'
     flags: [R26]
     quiz: false
+    note: 'Ruling R26: shown with a note. Standard accounts say his son Manava ruled briefly, then Gauda passed to Bhaskaravarman of Kamarupa and Harsha. Not quizzed.'
     sources:
       - { doc: D26, page: 93, heading: শশাঙ্ক }

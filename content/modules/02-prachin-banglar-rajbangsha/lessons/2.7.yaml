@@ -56,6 +56,7 @@ facts:
     answer: 'খড়্গ, দেব, চন্দ্র, বর্ম, "নাস" ও "রাড" (শেষ দুটি স্লাইডের বানানে)'
     flags: [U12]
     quiz: false
+    note: 'Ruling U12: the four dynasties the slides describe (খড়্গ, দেব, চন্দ্র, বর্ম) are taught; "নাস, রাড" are unclear and shown only as written. Not quizzed.'
     sources:
       - { doc: D26, page: 111, heading: দক্ষিণ-পূর্ব বাংলার স্বাধীন রাজ্য }
   - id: f2.7.03

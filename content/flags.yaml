@@ -54,23 +54,26 @@ flags:
       - { text: '1717', doc: D07, page: 25 }
   - code: C9
     title: First ruler to unite all Bengal
-    status: open
+    status: ruled
     claims:
       - { text: 'Shashanka / Sena', doc: D02 }
       - { text: 'Ilyas Shah', doc: D05, page: 27 }
+    ruling: { decision: 'Shashanka is taught as the first independent sovereign king of ancient Bengal; Ilyas Shah as the first to unite all Bengal. The Sena claim is shown, not quizzed.', date: 2026-12-08 }
   - code: C10
     title: Founder of বঙ্গাব্দ
-    status: open
+    status: ruled
     claims:
       - { text: 'Shashanka', doc: D02, page: 91 }
       - { text: 'Akbar', doc: D06 }
       - { text: 'Akbar', doc: D14 }
+    ruling: { decision: 'Teach Akbar as the usual exam answer for the founder of বঙ্গাব্দ; the Shashanka view (D02 p91) is a note, not quizzed.', date: 2026-12-08 }
   - code: C11
     title: Start of the Pala dynasty
-    status: open
+    status: ruled
     claims:
       - { text: 'Gopala, 750', doc: D02 }
       - { text: '756', doc: D26, page: 125 }
+    ruling: { decision: 'Teach Gopala 750-781, which both decks give for his reign; D26''s 756 heading is shown with a note, not quizzed.', date: 2026-12-08 }
   - code: C12
     title: First rebellion against the British
     status: open
@@ -134,17 +137,19 @@ flags:
     ruling: { decision: 'Drop the direction; keep only that Tamralipta''s centre was Tamluk in Medinipur.', date: 2026-12-08 }
   - code: C21
     title: Last Hindu king of Bengal
-    status: open
+    status: ruled
     claims:
       - { text: 'লক্ষণ সেন', doc: D02, page: 147 }
       - { text: 'কেশব সেন (অপশনে না থাকলে লক্ষণ সেন)', doc: D26, page: 126 }
+    ruling: { decision: 'Teach লক্ষ্মণ সেন as the last Hindu king of Bengal; কেশব সেন stays the last Sena ruler.', date: 2026-12-08 }
   - code: C22
     title: End of the Sena dynasty
-    status: open
+    status: ruled
     claims:
       - { text: 'সেন বংশ ১০৬১–১২০৪', doc: D26, page: 126 }
       - { text: 'লক্ষ্মণ সেন ruled ১১৭৮–১২০৫', doc: D02, page: 154 }
       - { text: 'লক্ষণ সেন ruled ১১৭৮–১২০৫', doc: D26, page: 122 }
+    ruling: { decision: 'Show D26''s 1061-1204 with a note on the clash; the end year is not quizzed.', date: 2026-12-08 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -155,16 +160,18 @@ flags:
     ruling: { decision: 'Teach D27''s 380–414 with a note that standard references give c. 399–412; not quizzed.', date: 2026-12-08 }
   - code: R2
     title: Amartya Sen's role at Nalanda
-    status: open
+    status: ruled
     claims:
       - { text: 'উপাচার্য', doc: D02, page: 114 }
     reference: He was chancellor (আচার্য)
+    ruling: { decision: 'Correct to আচার্য (chancellor) in notes; the card asks only for the year 2014.', date: 2026-12-08 }
   - code: R3
     title: Ramacharitam
-    status: open
+    status: ruled
     claims:
       - { text: 'Rampala''s autobiography', doc: D02, page: 131 }
     reference: A poem about Rampala by Sandhyakar Nandi
+    ruling: { decision: 'Describe Ramacharitam as Sandhyakar Nandi''s poem about Rampala, not an autobiography.', date: 2026-12-08 }
   - code: R4
     title: Builder of Shalban Vihara
     status: open
@@ -281,57 +288,65 @@ flags:
     ruling: { decision: 'Correct the Latin to natio বা natus.', date: 2026-12-08 }
   - code: R22
     title: Ashoka as founder of Maurya rule in Bengal
-    status: open
+    status: ruled
     claims:
       - { text: 'বাংলায় মৌর্য বংশের প্রতিষ্ঠাতা: অশোক', doc: D02, page: 14 }
       - { text: 'বাংলায় মৌর্যশাসন প্রতিষ্ঠা করেন অশোক', doc: D26, page: 70 }
     reference: When Bengal came under the Mauryas is not settled; the Mahasthan inscription is Maurya but undated, so some references credit Chandragupta. Ashoka is the usual guidebook answer (40th BCS).
+    ruling: { decision: 'Teach and quiz as the slides say (40th BCS answer), with a note that the timing is disputed.', date: 2026-12-08 }
   - code: R23
     title: Samudragupta's title for poetry
-    status: open
+    status: ruled
     claims:
       - { text: 'কথিরাজ', doc: D02, page: 60 }
       - { text: 'কথিরাজ', doc: D26, page: 84 }
     reference: The title on the Allahabad pillar is Kaviraja (কবিরাজ)
+    ruling: { decision: 'Correct to কবিরাজ, noting that the slides write কথিরাজ.', date: 2026-12-08 }
   - code: R24
     title: Shilabhadra called "মহাবীর"
-    status: open
+    status: ruled
     claims:
       - { text: 'নালন্দা মহাবিহারের আচার্য ছিলেন: মহাবীর শীলভদ্র', doc: D02, page: 114 }
     reference: The Nalanda abbot was Shilabhadra (শীলভদ্র); Mahavira is the Jain tirthankara
+    ruling: { decision: 'Teach শীলভদ্র and drop মহাবীর.', date: 2026-12-08 }
   - code: R25
     title: Pala capital
-    status: open
+    status: ruled
     claims:
       - { text: 'রাজধানী: পাটলিপুত্র; ধর্মপালের আমলে রাজধানী: পাহাড়পুর', doc: D26, page: 125 }
       - { text: 'পাল- রাজধানী পাটলিপুত্র', doc: D26, page: 62 }
     reference: Pala seats are usually given as Gauda, Mudgagiri (Munger, D02 p113) and Ramavati (D02 p128); Paharpur was the Somapura vihara, not a capital
+    ruling: { decision: 'Do not teach Pataliputra or Paharpur as Pala capitals; the slide line stays visible with a note, not quizzed.', date: 2026-12-08 }
   - code: R26
     title: King of Gauda after Shashanka
-    status: open
+    status: ruled
     claims:
       - { text: 'শশাংকের মৃত্যুর পর গৌড়ের রাজা হন- হর্ষবর্ধন', doc: D26, page: 93 }
     reference: Standard accounts say his son Manava ruled briefly, after which Gauda passed to Bhaskaravarman of Kamarupa and Harsha's sphere
+    ruling: { decision: 'Keep with a note on Manava, Bhaskaravarman and Harsha; not quizzed.', date: 2026-12-08 }
   - code: R27
     title: Maurya as the first dynasty of ancient India
-    status: open
+    status: ruled
     claims:
       - { text: 'প্রাচীন ভারতের প্রথম রাজবংশ: মৌর্য বংশ', doc: D02, page: 29 }
       - { text: 'প্রাচীন ভারতের প্রথম রাজবংশ: মৌর্য বংশ', doc: D26, page: 123 }
     reference: Earlier dynasties ruled Magadha (Haryanka, Shishunaga, Nanda); the Mauryas were the first empire across most of the subcontinent
+    ruling: { decision: 'Teach the Mauryas as the first empire or imperial power; the slide line stays with a note, not quizzed.', date: 2026-12-08 }
   - code: R28
     title: Last Gupta ruler
-    status: open
+    status: ruled
     claims:
       - { text: 'শেষ শাসক: দ্বিতীয় জীবিত গুপ্ত/ বিষ্ণু গুপ্ত', doc: D02, page: 56 }
       - { text: 'শেষ শাসক: দ্বিতীয় জীবিত গুপ্ত/ বিষ্ণু গুপ্ত', doc: D26, page: 124 }
     reference: Vishnugupta is usually named the last imperial Gupta; Jivitagupta II belongs to the Later Guptas of Magadha, a separate line
+    ruling: { decision: 'Teach বিষ্ণু গুপ্ত as the last Gupta emperor; Jivitagupta II is noted as Later Gupta.', date: 2026-12-08 }
   - code: R29
     title: Meghaduta called a mahakavya
-    status: open
+    status: ruled
     claims:
       - { text: 'কালিদাসের মহাকাব্য হলো - মেঘদূত', doc: D02, page: 64 }
     reference: Meghaduta is a lyric poem (খণ্ডকাব্য); Raghuvamsha and Kumarasambhava are the mahakavyas
+    ruling: { decision: 'Teach মেঘদূত as a খণ্ডকাব্য (lyric poem); Raghuvamsha and Kumarasambhava are the mahakavyas.', date: 2026-12-08 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -381,17 +396,20 @@ flags:
     ruling: { decision: 'Follow D26 p38: present-day Barishal was the core of Chandradwip, not a capital.', date: 2026-12-08 }
   - code: U10
     title: Matsyanyayam "under Tamrapala"
-    status: open
+    status: ruled
     claims:
       - { text: 'মাৎস্যন্যায় ঘটে— তাম্রপাল শাসনামলে', doc: D02, page: 98 }
+    ruling: { decision: 'Hide the card; the phrase is unclear and unsupported.', date: 2026-12-08 }
   - code: U11
     title: Last Pala ruler
-    status: open
+    status: ruled
     claims:
       - { text: 'শেষ শাসক: মদন পাল/রামপাল', doc: D02, page: 104 }
       - { text: 'শেষ শাসক: মদন পাল/রামপাল', doc: D26, page: 125 }
+    ruling: { decision: 'Teach মদনপাল as the last Pala ruler and রামপাল as the last successful one.', date: 2026-12-08 }
   - code: U12
     title: South-east dynasties "নাস, রাড"
-    status: open
+    status: ruled
     claims:
       - { text: 'খড়গ, দেব, চন্দ্র, বর্ম, নাস, রাড নামক নানা রাজবংশ', doc: D26, page: 111 }
+    ruling: { decision: 'Teach the four described dynasties; the slide line is shown with a note, not quizzed.', date: 2026-12-08 }
