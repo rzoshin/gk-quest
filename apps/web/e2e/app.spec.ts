@@ -67,3 +67,17 @@ test('explore shows the map and the timeline', async ({ page }) => {
   await expect(page.getByRole('list', { name: /সময়রেখা/ })).toBeVisible();
   await noSeriousA11yIssues(page);
 });
+
+test('settings offer optional sign-in; pages make no account requests without a session', async ({ page }) => {
+  const calls: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('supabase.co')) calls.push(r.url());
+  });
+  await page.goto('/today');
+  await page.goto('/learn');
+  expect(calls).toEqual([]);
+  await page.goto('/settings');
+  await expect(page.getByRole('heading', { name: 'অ্যাকাউন্ট ও সিঙ্ক' })).toBeVisible();
+  await expect(page.getByLabel('ইমেইল')).toBeVisible();
+  await noSeriousA11yIssues(page);
+});

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { revive } from '@/lib/progress.ts';
 import { replaceProgress, resetProgress, useProgress } from '@/lib/store.ts';
+import { Account } from './Account.tsx';
 import { Onboarding } from './Onboarding.tsx';
 
 export function Settings() {
@@ -11,6 +12,7 @@ export function Settings() {
   return (
     <>
       <Onboarding />
+      <Account />
       <section className="flex flex-col gap-2 rounded-2xl bg-white p-4">
         <h2 className="m-0 text-lg font-bold">আপনার ডেটা</h2>
         <p className="m-0 text-sm text-muted">অগ্রগতি এই ব্রাউজারে সংরক্ষিত থাকে। অন্য ডিভাইসে নিতে ফাইল হিসেবে নামিয়ে সেখানে তুলুন।</p>

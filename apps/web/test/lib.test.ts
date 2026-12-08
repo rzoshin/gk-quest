@@ -1,4 +1,4 @@
-import { DAY_MS, type MemoryScheduler } from '@gk-quest/memory-engine';
+import { DAY_MS } from '@gk-quest/memory-engine';
 import { describe, expect, it } from 'vitest';
 import { idsFromQuery, pickCards } from '../components/ReviewSession.tsx';
 import { focusEvents, pickEvents } from '../components/Chronology.tsx';
@@ -7,14 +7,7 @@ import { buildExam, scoreExam } from '../lib/exam.ts';
 import { emptyProgress, finishReading, LOG_MAX, logUnscheduled, recordAnswer, revive, streak } from '../lib/progress.ts';
 import { buildMcq, checkTyped } from '../lib/questions.ts';
 import { advance, current, startSession } from '../lib/session.ts';
-import { fact } from './fixtures.ts';
-
-/** Deterministic scheduler: due in 1 day for Good/Easy, 10 minutes for Again. */
-const fake: MemoryScheduler = {
-  init: () => ({ n: 0 }),
-  review: (m, grade, now) => ({ memory: { n: Number(m.n) + 1 }, dueAt: new Date(now.getTime() + (grade === 1 ? 600_000 : DAY_MS)) }),
-  recall: (m) => (m ? 0.8 : 0),
-};
+import { fact, fake } from './fixtures.ts';
 
 describe('bn', () => {
   it('converts digits and normalises answers', () => {
@@ -83,7 +76,7 @@ describe('progress', () => {
     expect(p.activeDays).toEqual(['2026-12-08']);
     const w = recordAnswer(p, 'b', { correct: false, confidence: 'sure', latencyMs: 4000, questionType: 'mcq', context: 'review', chosenFactId: 'a' }, now, fake, true);
     expect(w.requeueAfter).toBe(4);
-    expect(w.progress.confusions).toEqual([{ factId: 'b', chosenFactId: 'a' }]);
+    expect(w.progress.confusions).toEqual([{ factId: 'b', chosenFactId: 'a', at: now.toISOString() }]);
   });
   it('survives a JSON round trip', () => {
     const p = recordAnswer(emptyProgress(), 'a', { correct: true, confidence: 'sure', latencyMs: 1, questionType: 'mcq', context: 'review' }, now, fake, true).progress;
@@ -110,7 +103,7 @@ describe('progress', () => {
     expect(back.log).toHaveLength(1);
     expect(back.activeDays).toEqual(['2026-12-08']);
     expect(back.exams).toEqual([]);
-    expect(back.profile).toEqual({ goal: 'bcs', examDate: null, dailyMinutes: 15, onboarded: false });
+    expect(back.profile).toEqual({ goal: 'bcs', examDate: null, dailyMinutes: 15, onboarded: false, updatedAt: null });
   });
   it('keeps the answer log bounded', () => {
     let p = emptyProgress();

@@ -58,7 +58,13 @@ export function setProgress(next: Progress | ((p: Progress) => Progress)): boole
 /** Replaces all progress (reset or import) and invalidates work started before it. */
 export function replaceProgress(next: Progress): boolean {
   generation++;
-  return setProgress(next);
+  // A new epoch makes this copy replace, not merge with, the synced copy on other devices.
+  return setProgress({ ...next, epoch: new Date().toISOString() });
+}
+
+/** Calls the listener after every change to progress, in this tab or another. Returns an unsubscribe function. */
+export function onProgressChange(l: () => void): () => void {
+  return subscribe(l);
 }
 
 export function resetProgress() {

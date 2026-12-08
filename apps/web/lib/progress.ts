@@ -16,7 +16,12 @@ export interface Profile {
   examDate: string | null;
   dailyMinutes: number;
   onboarded: boolean;
+  /** When the learner last changed these settings (ISO); decides which device wins when syncing. */
+  updatedAt: string | null;
 }
+
+/** A confusion, with when it happened so synced copies can be told apart. */
+export type Confusion = ConfusionEvent & { at?: string };
 
 export interface LogEntry {
   factId: string;
@@ -33,24 +38,32 @@ export interface Progress {
   profile: Profile;
   cards: Record<string, CardState>;
   log: LogEntry[];
-  confusions: ConfusionEvent[];
+  confusions: Confusion[];
   /** Lessons the learner has finished reading. */
   lessonsDone: string[];
   /** Days (yyyy-mm-dd, local) with at least one answer. */
   activeDays: string[];
   /** Finished tests, newest last. */
   exams: { at: string; kind: string; score: number; outOf: number; correct: number; wrong: number; skipped: number }[];
+  /**
+   * When this progress began (ISO): set on reset and import. When syncing, a copy with a newer
+   * epoch replaces older ones instead of being merged with them.
+   */
+  epoch: string;
 }
+
+export const EPOCH_ZERO = '1970-01-01T00:00:00.000Z';
 
 export const emptyProgress = (): Progress => ({
   version: 1,
-  profile: { goal: 'bcs', examDate: null, dailyMinutes: 15, onboarded: false },
+  profile: { goal: 'bcs', examDate: null, dailyMinutes: 15, onboarded: false, updatedAt: null },
   cards: {},
   log: [],
   confusions: [],
   lessonsDone: [],
   activeDays: [],
   exams: [],
+  epoch: EPOCH_ZERO,
 });
 
 /** The answer log keeps only the most recent entries so the saved progress stays small. */
@@ -94,7 +107,7 @@ export function recordAnswer(
         ...p.log,
         { factId, at: now.toISOString(), correct: answer.correct, confidence: answer.confidence, context: answer.context, questionType: answer.questionType, grade: out.grade },
       ]),
-      confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId }] : p.confusions,
+      confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId, at: now.toISOString() }] : p.confusions,
       activeDays: p.activeDays.includes(day) ? p.activeDays : [...p.activeDays, day],
     },
     requeueAfter: out.requeueAfter,
@@ -112,7 +125,7 @@ export function logUnscheduled(p: Progress, factId: string, answer: Pick<Answer,
   return {
     ...p,
     log: capLog([...p.log, { factId, at: now.toISOString(), correct: answer.correct, confidence: 'unsure', context: answer.context, questionType: answer.questionType, grade: null }]),
-    confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId }] : p.confusions,
+    confusions: answer.chosenFactId ? [...p.confusions, { factId, chosenFactId: answer.chosenFactId, at: now.toISOString() }] : p.confusions,
     activeDays: p.activeDays.includes(day) ? p.activeDays : [...p.activeDays, day],
   };
 }
@@ -157,6 +170,7 @@ export function revive(input: unknown): Progress {
     examDate: isDay(prof.examDate) ? prof.examDate : null,
     dailyMinutes: isNum(prof.dailyMinutes) && prof.dailyMinutes > 0 && prof.dailyMinutes <= 240 ? prof.dailyMinutes : base.profile.dailyMinutes,
     onboarded: prof.onboarded === true,
+    updatedAt: isStr(prof.updatedAt) && toDate(prof.updatedAt) ? prof.updatedAt : null,
   };
   const cards: Record<string, CardState> = {};
   for (const [k, c] of Object.entries(input.cards)) {
@@ -165,7 +179,9 @@ export function revive(input: unknown): Progress {
   }
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
   const log = arr(input.log).filter((e): e is LogEntry => isObj(e) && isStr(e.factId) && isStr(e.at) && typeof e.correct === 'boolean');
-  const confusions = arr(input.confusions).filter((e): e is ConfusionEvent => isObj(e) && isStr(e.factId) && isStr(e.chosenFactId));
+  const confusions = arr(input.confusions)
+    .filter((e): e is Confusion => isObj(e) && isStr(e.factId) && isStr(e.chosenFactId))
+    .map((e) => (isStr(e.at) ? { factId: e.factId, chosenFactId: e.chosenFactId, at: e.at } : { factId: e.factId, chosenFactId: e.chosenFactId }));
   const exams = arr(input.exams).filter(
     (e): e is Progress['exams'][number] => isObj(e) && isStr(e.at) && isStr(e.kind) && [e.score, e.outOf, e.correct, e.wrong, e.skipped].every(isNum),
   );
@@ -178,5 +194,6 @@ export function revive(input: unknown): Progress {
     lessonsDone: arr(input.lessonsDone).filter(isStr),
     activeDays: arr(input.activeDays).filter(isDay),
     exams,
+    epoch: isStr(input.epoch) && toDate(input.epoch) ? input.epoch : EPOCH_ZERO,
   };
 }
