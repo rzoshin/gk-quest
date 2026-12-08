@@ -1,0 +1,99 @@
+# Past BCS questions on module 1, as listed in the lecture slides (D01 p5–16, p42, p45, p71).
+# Each links to the lesson and fact cards that answer it (the "exam lens").
+pastQuestions:
+  - id: pq-36-main-stock
+    exam: { bcs: 36, kind: prelim }
+    question: 'বাঙালি জাতির প্রধান অংশ কোন মূল জাতিগোষ্ঠীর অন্তর্ভূক্ত?'
+    source: { doc: D01, page: 5, heading: ৩৬ বিসিএস }
+    lesson: '1.1'
+    facts: [f1.1.08]
+  - id: pq-42-first-language
+    exam: { bcs: 42, kind: prelim, special: true }
+    question: 'বাংলা আদি অধিবাসীগণ কোন ভাষাভাষী ছিলেন?'
+    source: { doc: D01, page: 13, heading: ৪২ স্পেশাল বিসিএস }
+    lesson: '1.1'
+    facts: [f1.1.13]
+  - id: pq-43-aryan-scripture
+    exam: { bcs: 43, kind: prelim }
+    question: 'আর্যদের ধর্মগ্রন্থ কোনটি?'
+    source: { doc: D01, page: 14, heading: ৪৩ বিসিএস }
+    lesson: '1.1'
+    facts: [f1.1.22]
+  - id: pq-18-mixed-nation
+    exam: { bcs: 18, kind: written }
+    question: 'বাঙালি জাতিকে সংকর জাতি বলা যায় কী? আপনার বক্তব্যের স্বপক্ষে যুক্তিসহ আলোচনা করুন।'
+    source: { doc: D01, page: 42, heading: 'বাঙালি জাতিকে সংকর জাতি বলা যায় কী? আপনার বক্তব্যের স্বপক্ষে যুক্তিসহ আলোচনা করুন। [১৮তম বিসিএস]' }
+    lesson: '1.1'
+    facts: [f1.1.25, f1.1.26, f1.1.08]
+  - id: pq-37-race-nation
+    exam: { bcs: 37, kind: written }
+    question: 'নরগোষ্ঠী (Race) ও জাতি (Nation) এর পার্থক্য কী?'
+    source: { doc: D01, page: 45, heading: 'নরগোষ্ঠী (Race) ও জাতি (Nation) এর পার্থক্য কী? [৩৭ তম বিসিএস]' }
+    lesson: '1.2'
+    facts: [f1.2.05, f1.2.06]
+  - id: pq-36-oldest-janapad
+    exam: { bcs: 36, kind: prelim }
+    question: 'বাংলার সর্বপ্রাচীন জনপদের নাম কি?'
+    source: { doc: D01, page: 5, heading: ৩৬ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.26]
+  - id: pq-41-oldest-janapad
+    exam: { bcs: 41, kind: prelim }
+    question: 'বাংলার সর্বপ্রাচীন জনপদের নাম কী?'
+    source: { doc: D01, page: 11, heading: ৪১ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.26]
+  - id: pq-44-oldest-janapad
+    exam: { bcs: 44, kind: prelim }
+    question: 'বাংলার সর্বপ্রাচীন জনপদ কোনটি?'
+    source: { doc: D01, page: 15, heading: ৪৪ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.26]
+  - id: pq-43-which-janapad
+    exam: { bcs: 43, kind: prelim }
+    question: 'প্রাচীন বাংলার জনপদ কোনটি?'
+    source: { doc: D01, page: 14, heading: ৪৩ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.05]
+  - id: pq-44-dhaka-janapad
+    exam: { bcs: 44, kind: prelim }
+    question: 'বাংলাদেশের বৃহত্তম ঢাকা জেলা প্রাচীনকালে কোন জনপদের অন্তর্ভূক্ত ছিল?'
+    source: { doc: D01, page: 15, heading: ৪৪ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.06]
+  - id: pq-44-bangala-name
+    exam: { bcs: 44, kind: prelim }
+    question: 'কোন শাসকদের আমলে বাংলাভাষী অঞ্চল ''বাঙ্গালা'' নামে পরিচিত হয়ে উঠে?'
+    source: { doc: D01, page: 15, heading: ৪৪ বিসিএস }
+    lesson: '1.3'
+    facts: [f1.3.03]
+  - id: pq-36-name-origin-book
+    exam: { bcs: 36, kind: prelim }
+    question: 'বাংলাদেশ ও ভাষা নামের উৎপত্তির বিষয়টি কোন গ্রন্থে সর্বাধিক উল্লিখিত আছে?'
+    source: { doc: D01, page: 5, heading: ৩৬ বিসিএস }
+    lesson: '1.4'
+    facts: [f1.4.16]
+  - id: pq-38-harikela-area
+    exam: { bcs: 38, kind: prelim }
+    question: 'প্রাচীন বাংলার হরিকেল জনপদ ভুক্ত এলাকা কোনটি?'
+    source: { doc: D01, page: 8, heading: ৩৮ বিসিএস }
+    lesson: '1.4'
+    facts: [f1.4.07]
+  - id: pq-43-samatata-area
+    exam: { bcs: 43, kind: prelim }
+    question: 'সমতট কোন অঞ্চল নিয়ে গঠিত?'
+    source: { doc: D01, page: 14, heading: ৪৩ বিসিএস }
+    lesson: '1.4'
+    facts: [f1.4.05]
+  - id: pq-35-rarh
+    exam: { bcs: 35, kind: written }
+    question: 'প্রাচীন বাংলার রাঢ় জনপদের সংক্ষিপ্ত বিবরণ দিন।'
+    source: { doc: D01, page: 71, heading: 'প্রাচীন বাংলার রাঢ় জনপদের সংক্ষিপ্ত বিবরণ দিন [৩৫তম বিসিএস]' }
+    lesson: '1.4'
+    facts: [f1.4.01, f1.4.03, f1.4.04]
+  - id: pq-44-gupta-chinese-traveller
+    exam: { bcs: 44, kind: prelim }
+    question: 'চীনদেশের কোন ভ্রমণকারী গুপ্তযুগে বাংলাদেশ আগমন করেন?'
+    source: { doc: D01, page: 15, heading: ৪৪ বিসিএস }
+    lesson: '1.5'
+    facts: [f1.5.04, f1.5.05]

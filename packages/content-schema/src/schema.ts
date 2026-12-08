@@ -1,0 +1,139 @@
+import { z } from 'zod';
+
+/** Bangla text must be stored in Unicode NFC (CLAUDE.md). */
+export const text = z
+  .string()
+  .trim()
+  .min(1)
+  .refine((s) => s === s.normalize('NFC'), { message: 'text must be Unicode NFC' });
+
+export const DocId = z.string().regex(/^D\d{2}$/, 'doc id like D01');
+export const FlagCode = z.string().regex(/^[CRU]\d+$/, 'flag code like C17, R3 or U2');
+export const SupplementaryCode = z.string().regex(/^S[1-6]$/, 'supplementary item S1–S6');
+export const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date like 2026-12-08');
+
+export const LessonId = z.string().regex(/^\d{1,2}\.\d{1,2}$/, 'lesson id like 1.3');
+export const FactId = z.string().regex(/^f\d{1,2}\.\d{1,2}\.\d{2,3}$/, 'fact id like f1.3.07');
+export const ChunkId = z.string().regex(/^c\d{1,2}\.\d{1,2}\.\d{1,2}$/, 'chunk id like c1.3.2');
+export const PastQuestionId = z.string().regex(/^pq-\d{2}-[a-z0-9-]+$/, 'past question id like pq-44-oldest-janapad');
+
+/**
+ * A pointer into a lecture PDF: document, page (range) and the slide's own heading.
+ * When a slide has no title, the heading is the deck section it sits in, in square
+ * brackets, e.g. "[প্রাচীন জনপদ]".
+ */
+export const Source = z
+  .object({
+    doc: DocId,
+    page: z.number().int().min(1),
+    pageEnd: z.number().int().min(1).optional(),
+    heading: text,
+  })
+  .strict()
+  .refine((s) => s.pageEnd === undefined || s.pageEnd >= s.page, { message: 'pageEnd must be ≥ page' });
+export type Source = z.infer<typeof Source>;
+
+export const FactKind = z.enum(['fact', 'date', 'person', 'place', 'term', 'list', 'quote']);
+
+export const Fact = z
+  .object({
+    id: FactId,
+    kind: FactKind,
+    /** The claim exactly as the source states it (never silently corrected). */
+    statement: text,
+    /** Question side of the card. */
+    prompt: text,
+    answer: text,
+    /** Other typed answers accepted for recall. */
+    accept: z.array(text).optional(),
+    sources: z.array(Source),
+    flags: z.array(FlagCode).optional(),
+    /** False keeps the card out of quizzes; required while a flag is open. */
+    quiz: z.boolean().default(true),
+    timeSensitive: z.boolean().optional(),
+    referenceDate: IsoDate.optional(),
+    supplementary: z.object({ item: SupplementaryCode, citation: text }).strict().optional(),
+    confusableWith: z.array(FactId).optional(),
+    note: text.optional(),
+  })
+  .strict();
+export type Fact = z.infer<typeof Fact>;
+
+export const Chunk = z
+  .object({
+    id: ChunkId,
+    title: text,
+    /** Markdown body shown in the lesson. */
+    body: text,
+    facts: z.array(FactId).min(1),
+  })
+  .strict();
+
+export const QuickRecall = z
+  .object({
+    fact: FactId,
+    prompt: text,
+    answers: z.array(text).min(1),
+  })
+  .strict();
+
+export const Lesson = z
+  .object({
+    id: LessonId,
+    module: z.number().int().min(1),
+    order: z.number().int().min(1),
+    title: text,
+    summary: text,
+    /** Lesson-level page map from the Phase 1 audit. */
+    sources: z.array(Source).min(1),
+    chunks: z.array(Chunk).min(1),
+    quickRecall: z.array(QuickRecall).min(1),
+    facts: z.array(Fact).min(1),
+  })
+  .strict();
+export type Lesson = z.infer<typeof Lesson>;
+
+export const Module = z
+  .object({
+    id: z.number().int().min(1),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    title: text,
+    titleEn: z.string().min(1),
+    primarySources: z.array(DocId).min(1),
+    lessons: z.array(LessonId).min(1),
+  })
+  .strict();
+export type Module = z.infer<typeof Module>;
+
+export const PastQuestion = z
+  .object({
+    id: PastQuestionId,
+    exam: z.object({ bcs: z.number().int().min(10).max(60), kind: z.enum(['prelim', 'written']), special: z.boolean().optional() }).strict(),
+    question: text,
+    source: Source,
+    lesson: LessonId,
+    facts: z.array(FactId).min(1),
+  })
+  .strict();
+export type PastQuestion = z.infer<typeof PastQuestion>;
+
+export const FlagClaim = z
+  .object({ text, doc: DocId, page: z.number().int().min(1).optional(), pageEnd: z.number().int().min(1).optional() })
+  .strict();
+
+export const Flag = z
+  .object({
+    code: FlagCode,
+    title: z.string().min(1),
+    claims: z.array(FlagClaim).min(1),
+    /** For R flags: what standard references say instead. */
+    reference: z.string().min(1).optional(),
+    status: z.enum(['open', 'ruled']),
+    ruling: z.object({ decision: z.string().min(1), date: IsoDate }).strict().optional(),
+  })
+  .strict()
+  .refine((f) => (f.status === 'ruled') === (f.ruling !== undefined), { message: 'a ruled flag needs a ruling, an open one must not have one' });
+export type Flag = z.infer<typeof Flag>;
+
+export const FlagFile = z.object({ flags: z.array(Flag) }).strict();
+export const PastQuestionFile = z.object({ pastQuestions: z.array(PastQuestion) }).strict();

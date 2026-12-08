@@ -1,0 +1,304 @@
+# Flag registry. C = the PDFs disagree, R = a PDF differs from standard references,
+# U = unclear in the PDF. C1–C18, R1–R16 and U1–U8 come from the Phase 1 audit;
+# later codes were added while building lesson content. A flagged fact shows the
+# PDF's claim with a "Flagged" tag and stays out of quizzes until the owner rules.
+flags:
+  - code: C1
+    title: First Battle of Panipat date
+    status: open
+    claims:
+      - { text: '12 April 1526', doc: D06, page: 10 }
+      - { text: '21 April 1526', doc: D14, page: 7 }
+  - code: C2
+    title: Rennell's map
+    status: open
+    claims:
+      - { text: '1771', doc: D08, page: 21 }
+      - { text: '1779', doc: D15, page: 11 }
+  - code: C3
+    title: Decennial Settlement (দশশালা)
+    status: open
+    claims:
+      - { text: '1790', doc: D08, page: 66 }
+      - { text: '1789', doc: D15, page: 49 }
+  - code: C4
+    title: Indigo Commission
+    status: open
+    claims:
+      - { text: '1861', doc: D08 }
+      - { text: '1860', doc: D16, page: 22 }
+  - code: C5
+    title: Haji Muhammad Mohsin's birth
+    status: open
+    claims:
+      - { text: '1730', doc: D08 }
+      - { text: '1732', doc: D16, page: 111 }
+  - code: C6
+    title: Five-year settlement (পাঁচশালা)
+    status: open
+    claims:
+      - { text: '1772–76', doc: D08, page: 42 }
+      - { text: '1774', doc: D08, page: 66 }
+  - code: C7
+    title: Hawkins' arrival
+    status: open
+    claims:
+      - { text: '1608', doc: D08 }
+      - { text: '1609', doc: D14, page: 94 }
+  - code: C8
+    title: Start of Nawabi rule
+    status: open
+    claims:
+      - { text: '1700', doc: D07, page: 21 }
+      - { text: '1700', doc: D27, page: 82 }
+      - { text: '1717', doc: D07, page: 25 }
+  - code: C9
+    title: First ruler to unite all Bengal
+    status: open
+    claims:
+      - { text: 'Shashanka / Sena', doc: D02 }
+      - { text: 'Ilyas Shah', doc: D05, page: 27 }
+  - code: C10
+    title: Founder of বঙ্গাব্দ
+    status: open
+    claims:
+      - { text: 'Shashanka', doc: D02, page: 91 }
+      - { text: 'Akbar', doc: D06 }
+      - { text: 'Akbar', doc: D14 }
+  - code: C11
+    title: Start of the Pala dynasty
+    status: open
+    claims:
+      - { text: 'Gopala, 750', doc: D02 }
+      - { text: '756', doc: D26, page: 125 }
+  - code: C12
+    title: First rebellion against the British
+    status: open
+    claims:
+      - { text: 'One claim', doc: D08, page: 97 }
+      - { text: 'A different claim', doc: D08, page: 105 }
+  - code: C13
+    title: Order of European arrivals
+    status: open
+    claims:
+      - { text: 'English before Dutch', doc: D08, page: 5 }
+      - { text: 'A different order', doc: D08, page: 13 }
+  - code: C14
+    title: First freed district or area in 1971
+    status: open
+    claims:
+      - { text: 'Jashore', doc: D18, page: 8 }
+      - { text: 'Jashore and Sylhet', doc: D18, page: 20 }
+  - code: C15
+    title: UNGA recognition of International Mother Language Day
+    status: open
+    claims:
+      - { text: '2002', doc: D29, page: 51 }
+      - { text: '2008', doc: D29, page: 53 }
+  - code: C16
+    title: Two people called Nasiruddin Mahmud
+    status: open
+    claims:
+      - { text: 'Treated as one person', doc: D04, page: 13 }
+      - { text: 'Treated as one person', doc: D04, page: 25 }
+      - { text: 'Separated', doc: D27, page: 116 }
+  - code: C17
+    title: Aryan homeland
+    status: open
+    claims:
+      - { text: 'ককেশীয় অঞ্চল', doc: D01, page: 38 }
+      - { text: 'ককেশীয় অঞ্চল', doc: D01, page: 42 }
+      - { text: 'ইউরোপের ইউরাল পর্বতের দক্ষিণের তৃণভূমি এলাকা', doc: D01, page: 39 }
+  - code: C18
+    title: Widow Remarriage Act 1856
+    status: open
+    claims:
+      - { text: 'Dalhousie', doc: D08, page: 67 }
+      - { text: 'Dalhousie', doc: D15, page: 50 }
+      - { text: 'Drafted under Dalhousie, signed by Canning', doc: D08, page: 71 }
+  - code: C19
+    title: Where the Austric people came from
+    status: open
+    claims:
+      - { text: 'অস্ট্রেলিয়া-ইন্দোনেশিয়া থেকে বাংলায় প্রবেশ করে', doc: D01, page: 23 }
+      - { text: 'ইন্দোচীন থেকে বাংলায় প্রবেশ করে', doc: D01, page: 42 }
+      - { text: 'ইন্দোচীন (দক্ষিণ-পূর্ব এশিয়া) থেকে; আদিনিবাস: ইন্দোচীন', doc: D26, page: 19 }
+  - code: C20
+    title: Where Tamralipta lay relative to Harikela
+    status: open
+    claims:
+      - { text: 'হরিকেলের উত্তরে অবস্থিত ছিল তাম্রলিপ্ত জনপদ', doc: D01, page: 77 }
+      - { text: 'হরিকেলের দক্ষিণে অবস্থিত বলে ধারণা করা হলেও, বর্তমান মেদিনীপুর জেলার তমলুকই ছিল এর প্রাণকেন্দ্র', doc: D26, page: 51 }
+  - code: R1
+    title: Fa-Hien's visit date
+    status: open
+    claims:
+      - { text: '309/301 CE', doc: D02, page: 61 }
+    reference: c. 399–412 CE, under Chandragupta II
+  - code: R2
+    title: Amartya Sen's role at Nalanda
+    status: open
+    claims:
+      - { text: 'উপাচার্য', doc: D02, page: 114 }
+    reference: He was chancellor (আচার্য)
+  - code: R3
+    title: Ramacharitam
+    status: open
+    claims:
+      - { text: 'Rampala''s autobiography', doc: D02, page: 131 }
+    reference: A poem about Rampala by Sandhyakar Nandi
+  - code: R4
+    title: Builder of Shalban Vihara
+    status: open
+    claims:
+      - { text: 'রাজা দেবপাল', doc: D03, page: 23, pageEnd: 27 }
+    reference: Bhavadeva of the Deva dynasty
+  - code: R5
+    title: Maladhar Basu's patron
+    status: open
+    claims:
+      - { text: 'Hussain Shah', doc: D05, page: 21 }
+    reference: Ruknuddin Barbak Shah
+  - code: R6
+    title: Builder of the Golden Temple
+    status: open
+    claims:
+      - { text: 'Akbar', doc: D06, page: 31, pageEnd: 32 }
+      - { text: 'Akbar', doc: D14, page: 25 }
+    reference: Built by the Sikh Gurus
+  - code: R7
+    title: Taj Mahal architect
+    status: open
+    claims:
+      - { text: 'Ustad Isa Khan', doc: D06, page: 43 }
+    reference: Ustad Ahmad Lahori
+  - code: R8
+    title: Shah Shuja and English trade rights
+    status: open
+    claims:
+      - { text: 'Granted in 1615', doc: D06, page: 44 }
+    reference: Shuja was subahdar from 1639
+  - code: R9
+    title: Dholai Khal
+    status: open
+    claims:
+      - { text: 'Buriganga''s old name', doc: D07, page: 1 }
+    reference: It is a separate canal
+  - code: R10
+    title: Hussaini Dalan
+    status: open
+    claims:
+      - { text: 'Shaista Khan era', doc: D07, page: 10 }
+    reference: Built c. 1642 under Shah Shuja
+  - code: R11
+    title: George Harrison's nationality
+    status: open
+    claims:
+      - { text: 'American', doc: D18, page: 59 }
+    reference: He was British
+  - code: R12
+    title: Concert for Bangladesh
+    status: open
+    claims:
+      - { text: 'A Beatles concert', doc: D18, page: 61 }
+    reference: Harrison and Ravi Shankar, not the Beatles
+  - code: R13
+    title: Jean Kay's hijack date
+    status: open
+    claims:
+      - { text: '13 December 1971', doc: D18, page: 60 }
+    reference: 3 December 1971
+  - code: R14
+    title: Spain's constitution
+    status: open
+    claims:
+      - { text: 'No written constitution', doc: D09, page: 42 }
+    reference: Spain has a written constitution (1978)
+  - code: R15
+    title: টোডা as a polyandrous community
+    status: open
+    claims:
+      - { text: 'Listed among communities', doc: D24 }
+    reference: The Toda live in the Nilgiris, India
+  - code: R16
+    title: First VAT
+    status: open
+    claims:
+      - { text: 'Germany', doc: D13, page: 25 }
+    reference: Usually France (1954)
+  - code: R17
+    title: Hiuen Tsang's book
+    status: open
+    claims:
+      - { text: 'গ্রন্থ: সিদ্ধি', doc: D27, page: 10 }
+    reference: Si-Yu-Ki (সি-ইউ-কি), the record of his travels
+  - code: R18
+    title: Languages listed as Aryan
+    status: open
+    claims:
+      - { text: 'ভাষা: ল্যাটিন, হিব্রু, জার্মান', doc: D01, page: 39 }
+    reference: Latin and German are Indo-European; Hebrew is a Semitic language
+  - code: R19
+    title: Aryans destroying the Indus cities
+    status: open
+    claims:
+      - { text: 'বহিরাগত আর্যরা ১৫০০ খ্রিস্টপূর্বে দ্রাবিড়গণ দ্বারা নির্মিত সিন্ধুসভ্যতার নগরসমূহ ধ্বংস করে', doc: D01, page: 40 }
+    reference: The Aryan-invasion account of the Indus cities' end is no longer the accepted view; decline is usually tied to climate and river changes
+  - code: R20
+    title: Names of the five kings of the Vanga kingdom
+    status: open
+    claims:
+      - { text: 'ধর্মাদীপ্ত, দ্বাদশাদীপ্ত, সুধন্যাদীপ্ত, গোপচন্দ্র এবং সমাচার দেব', doc: D26, page: 36 }
+    reference: Usually spelled ধর্মাদিত্য, দ্বাদশাদিত্য, সুধন্যাদিত্য (-আদিত্য, not -দীপ্ত)
+  - code: R21
+    title: Latin root of "Nation"
+    status: open
+    claims:
+      - { text: 'ল্যাটিন Nation বা Natus', doc: D01, page: 44 }
+    reference: The Latin words are natio and natus
+  - code: U1
+    title: Mohammadullah's term start
+    status: open
+    claims:
+      - { text: '"27 January 1973", conflicting with the line before it (1974)', doc: D19, page: 20 }
+  - code: U2
+    title: Nur Hossain under the 1990 heading
+    status: open
+    claims:
+      - { text: 'Killed 10 November 1987 but placed under 1990', doc: D19, page: 34 }
+  - code: U3
+    title: Silchar language martyrs date
+    status: open
+    claims:
+      - { text: '"1964" in OCR (usually 19 May 1961)', doc: D29, page: 56 }
+  - code: U4
+    title: Six-Point booklet date
+    status: open
+    claims:
+      - { text: 'Date unclear', doc: D31, page: 8 }
+  - code: U5
+    title: 1970 Awami League seat counts
+    status: open
+    claims:
+      - { text: 'Garbled (167/169 national, 288/298 provincial)', doc: D31, page: 54, pageEnd: 57 }
+  - code: U6
+    title: Founding of the Nucleus
+    status: open
+    claims:
+      - { text: 'Attributed to Bangabandhu on one line and Sirajul Alam Khan''s group on another', doc: D30, page: 57 }
+  - code: U7
+    title: Constituent Assembly membership arithmetic
+    status: open
+    claims:
+      - { text: '469 members, 66 lost seats', doc: D09, page: 50 }
+  - code: U8
+    title: Date on an economy slide
+    status: open
+    claims:
+      - { text: '"24 November 2026", likely 2024', doc: D13, page: 87 }
+  - code: U9
+    title: Capital of Nabya
+    status: open
+    claims:
+      - { text: 'নাব্য: ... রাজধানী ছিল- বরিশাল, যা রাজা ত্রৈলোক্যচন্দ্রের নামানুসারে চন্দ্রদ্বীপ নামে পরিচিত', doc: D01, page: 53 }
+    reference: Calling a modern district the capital is unclear; D26 p38 says present-day Barishal was the core of Chandradwip, not a capital
