@@ -135,7 +135,7 @@ describe('validateContent', () => {
 });
 
 describe('figures', () => {
-  const basemaps = { bd: { attribution: '', projection: { lon0: 0, lat1: 0, k: 1, scale: 1 }, width: 1, height: 1, country: '', districts: { Bogura: { bn: 'বগুড়া', d: '', c: [0, 0] as [number, number] } } } };
+  const basemaps = { bd: { attribution: '', projection: { lon0: 0, lat1: 0, k: 1, scale: 1 }, width: 1, height: 1, country: 'M0 0L1 1Z', districts: { Bogura: { bn: 'বগুড়া', d: 'M0 0L1 0L1 1Z', c: [0, 0] as [number, number] } } } };
   const fig = (over: Record<string, unknown> = {}) => ({
     id: 'fig1.1',
     kind: 'map',

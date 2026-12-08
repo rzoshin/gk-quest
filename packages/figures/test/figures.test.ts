@@ -34,6 +34,14 @@ describe('renderMap', () => {
     expect(xTamluk).toBeLessThan(xDhaka);
   });
 
+  it('refuses basemap path data that could carry markup', () => {
+    const [name, d] = Object.entries(base.districts)[0]!;
+    const bad = { ...base, districts: { ...base.districts, [name]: { ...d, d: 'M0 0"/><script>alert(1)</script><path d="' } } };
+    expect(() => renderMap(map, bad)).toThrow(/unexpected characters/);
+    const { issues } = validateContent({ ...raw, basemaps: { 'bd-districts': bad } }, sources);
+    expect(issues.some((i) => i.message.includes('characters other than'))).toBe(true);
+  });
+
   it('escapes text', () => {
     const svg = renderMap({ ...map, title: 'a<b>&"' }, base);
     expect(svg).toContain('a&lt;b&gt;&amp;&quot;');

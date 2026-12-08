@@ -208,6 +208,9 @@ export type MapFigure = z.infer<typeof MapFigure>;
 export type TimelineFigure = z.infer<typeof TimelineFigure>;
 export const FigureFile = z.object({ figures: z.array(Figure) }).strict();
 
+/** SVG path data a basemap may hold: absolute move/line/close commands and numbers only. */
+export const SAFE_PATH = /^[MLZ0-9.,\- ]+$/;
+
 /** A projected basemap (content/geo/<name>.json). */
 export interface Basemap {
   attribution: string;

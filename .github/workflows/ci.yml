@@ -20,3 +20,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm --filter @gk-quest/content-schema validate
+      - run: pnpm --filter @gk-quest/web build
+      - run: pnpm --filter @gk-quest/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @gk-quest/web e2e --trace off
+        env:
+          CI: '1'
