@@ -7,14 +7,14 @@ A BCS-focused learning platform for Bangladesh Affairs (বাংলাদেশ
 | Phase | State |
 | --- | --- |
 | 1. Source analysis (audit, syllabus, plan) | Approved 2026-12-08 |
-| 2. Product architecture | Spec written, awaiting approval |
-| 3. UX/UI | Not started |
-| 4. Learning engine | Not started |
-| 5. Content | Not started |
+| 2. Product architecture | Approved 2026-12-08 |
+| 3. UX/UI | Clickable mockups approved 2026-12-08 |
+| 4. Learning engine | Done: `packages/memory-engine` |
+| 5. Content | Module 1 pilot done (with map and timeline); modules 2–16 to follow |
 | 6. Full application | Not started |
 | 7. QA and launch | Not started |
 
-No application code has been written yet. Implementation starts after the Phase 2 architecture is approved.
+The web app comes in Phase 6. Content format: [docs/content.md](docs/content.md).
 
 ## Ground rules
 

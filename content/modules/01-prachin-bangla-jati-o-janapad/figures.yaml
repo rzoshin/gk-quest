@@ -1,0 +1,76 @@
+figures:
+  - id: fig1.1
+    kind: map
+    title: 'প্রাচীন বাংলার জনপদ: আজকের মানচিত্রে'
+    caption: 'স্লাইডে যে জেলাগুলোর নাম আছে সেগুলো রং করা হয়েছে; "বৃহত্তর" জেলা ধরলে আজকের ছোট জেলাগুলোও এসেছে। প্রাচীন সীমানা আনুমানিক, নির্দিষ্ট রেখা ছিল না। পশ্চিমবঙ্গের জায়গাগুলো বিন্দু দিয়ে দেখানো।'
+    placements:
+      - { lesson: '1.3', after: c1.3.1 }
+      - { lesson: '1.4', after: c1.4.1 }
+    basemap: bd-districts
+    regions:
+      - name: 'পুণ্ড্র'
+        facts: [f1.3.25, f1.3.26]
+        color: 1
+        labelAt: Rangpur
+        districts: [Bogura, Joypurhat, Rajshahi, Naogaon, Natore, Rangpur, Gaibandha, Kurigram, Lalmonirhat, Nilphamari, Dinajpur, Thakurgaon, Panchagarh]
+      - name: 'বঙ্গ'
+        facts: [f1.3.06, f1.3.07]
+        color: 2
+        districts: [Dhaka, Gazipur, Narayanganj, Narsingdi, Munshiganj, Manikganj, Mymensingh, Jamalpur, Sherpur, Netrokona, Kishoreganj, Tangail, Faridpur, Rajbari, Gopalganj, Madaripur, Shariatpur, Barishal, Bhola, Jhalokati, Pirojpur, Patuakhali, Barguna]
+      - name: 'গৌড়'
+        facts: [f1.3.18]
+        color: 3
+        districts: [Nawabganj]
+      - name: 'সমতট'
+        facts: [f1.4.05]
+        color: 4
+        districts: [Cumilla, Chandpur, Brahmanbaria, Noakhali, Feni, Lakshmipur]
+      - name: 'হরিকেল'
+        facts: [f1.4.07]
+        color: 5
+        labelAt: Rangamati
+        districts: [Sylhet, Maulvibazar, Habiganj, Sunamganj, Chattogram, "Cox's Bazar", Rangamati, Khagrachari, Bandarban]
+      - name: 'বরেন্দ্র'
+        facts: [f1.4.09]
+        style: outline
+        color: 6
+        labelAt: Dinajpur
+        districts: [Rajshahi, Naogaon, Joypurhat, Dinajpur]
+      - name: 'চন্দ্রদ্বীপ'
+        facts: [f1.4.14, f1.4.15]
+        style: outline
+        color: 7
+        labelAt: Bagerhat
+        districts: [Barishal, Patuakhali, Bagerhat, Khulna, Gopalganj]
+    markers:
+      - { name: 'পুণ্ড্রনগর', note: 'মহাস্থানগড়, বগুড়া', facts: [f1.3.27], lat: 24.96, lon: 89.34, color: 1 }
+      - { name: 'কর্ণসুবর্ণ', note: 'গৌড়ের রাজধানী, মুর্শিদাবাদ', facts: [f1.3.20], lat: 24.1, lon: 88.25, color: 3, labelSide: left }
+      - { name: 'লক্ষণাবতী', note: 'মুসলিম যুগের গৌড়, মালদহ', facts: [f1.3.23], lat: 24.87, lon: 88.14, color: 3, labelSide: left }
+      - { name: 'রাঢ়', note: 'বর্ধমানের দক্ষিণ, ভাগীরথীর পশ্চিমে', facts: [f1.4.01], lat: 23.05, lon: 87.85, color: 8 }
+      - { name: 'তাম্রলিপ্ত', note: 'তমলুক, মেদিনীপুর', facts: [f1.4.11], lat: 22.3, lon: 87.92, color: 8 }
+      - { name: 'ত্রিপুরা', note: 'সমতটের অংশ', facts: [f1.4.05], lat: 23.84, lon: 91.6, color: 4 }
+      - { name: 'শ্রীহট্ট', note: 'সিলেটের প্রাচীন নাম', facts: [f1.4.10], lat: 24.9, lon: 91.87, color: 5 }
+
+  - id: fig1.2
+    kind: timeline
+    title: 'মডিউল ১ এর সময়রেখা'
+    caption: 'এই মডিউলের তারিখগুলো এক নজরে। কমলা দাগের ঘটনার তারিখ নিয়ে উৎসে মতভেদ আছে, তাই সেগুলো কুইজে আসে না।'
+    placements:
+      - { lesson: '1.5', after: c1.5.4 }
+    events:
+      - { year: -4000, when: 'প্রায় ৫-৬ হাজার বছর আগে', label: 'অস্ট্রিক জাতি বাংলায় প্রবেশ করে', facts: [f1.1.06] }
+      - { year: -1500, when: 'খ্রিস্টপূর্ব ১৫০০', label: 'খাইবার গিরিপথ দিয়ে আর্যদের আগমন', facts: [f1.1.20] }
+      - { year: -302, when: 'খ্রিস্টপূর্ব ৩০২', label: 'মেগাস্থিনিস আসেন, চন্দ্রগুপ্ত মৌর্যের সময়', facts: [f1.5.01] }
+      - { year: -273, when: 'খ্রিস্টপূর্ব ২৭৩-২৩২', label: 'অশোকের রাজত্বে পুণ্ড্র স্বাধীন সত্তা হারায়', facts: [f1.3.29] }
+      - { year: 300, when: 'চতুর্থ শতক থেকে', label: 'গুপ্ত যুগে ১৬ জনপদের ধারণা', facts: [f1.3.01] }
+      - { year: 380, when: '৩৮০-৪১৪ খ্রিস্টাব্দ', label: 'ফা-হিয়েনের গমনকাল', facts: [f1.5.07] }
+      - { year: 450, when: 'পঞ্চম-ষষ্ঠ শতক', label: 'পুণ্ড্র রূপ নেয় পুণ্ড্রবর্ধনে', facts: [f1.3.29] }
+      - { year: 600, when: 'সপ্তম শতকের গোড়ায়', label: 'শশাঙ্ক গৌড়ের রাজা; বাংলা তিন জনপদে পরিচিত হয়', facts: [f1.4.18] }
+      - { year: 630, when: '৬৩০-৬৪৪ খ্রিস্টাব্দ', label: 'হিউয়েন সাং আসেন, হর্ষবর্ধনের সময়', facts: [f1.5.08] }
+      - { year: 650, when: 'সপ্তম শতক থেকে', label: 'তাম্রলিপ্ত "দণ্ডভুক্তি" নামে পরিচিত হয়', facts: [f1.4.13] }
+      - { year: 1080, when: 'একাদশ শতকের শেষ দিকে', label: 'বঙ্গ উত্তর ও দক্ষিণ দু ভাগে ভাগ হয়', facts: [f1.3.15] }
+      - { year: 1333, when: '১৩৩৩', label: 'ইবনে বতুতা ভারতে আসেন', facts: [f1.5.13] }
+      - { year: 1346, when: '১৩৪৬', label: 'ইবনে বতুতা সোনারগাঁওয়ে', facts: [f1.5.12] }
+      - { year: 1352, when: '১৩৫২', label: 'ইলিয়াস শাহ বাংলার নাম দেন "বাঙ্গালাহ"', facts: [f1.3.03] }
+      - { year: 1406, when: '১৪০৬', label: 'মা হুয়ান আসেন, গিয়াসউদ্দিন আযম শাহের আমলে', facts: [f1.5.17] }
+      - { year: 1420, when: '১৪২০-১৪৪৪ খ্রিস্টাব্দ', label: 'নিকল দ্য কন্টির গমনকাল', facts: [f1.5.18] }
