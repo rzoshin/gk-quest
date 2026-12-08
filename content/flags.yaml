@@ -150,6 +150,15 @@ flags:
       - { text: 'লক্ষ্মণ সেন ruled ১১৭৮–১২০৫', doc: D02, page: 154 }
       - { text: 'লক্ষণ সেন ruled ১১৭৮–১২০৫', doc: D26, page: 122 }
     ruling: { decision: 'Show D26''s 1061-1204 with a note on the clash; the end year is not quizzed.', date: 2026-12-08 }
+  - code: C23
+    title: Distance of Mahasthangarh from Bogura
+    status: ruled
+    claims:
+      - { text: 'বগুড়া থেকে ৮ মাইল উত্তরে', doc: D03, page: 3 }
+      - { text: 'বগুড়া থেকে ৮ মাইল উত্তরে', doc: D27, page: 17 }
+      - { text: 'বগুড়া হতে সাত মাইল দূরে মহাস্থানগড়', doc: D26 }
+    reference: About 13 km (8 miles) north of Bogura town
+    ruling: { decision: 'Teach ৮ মাইল উত্তরে (two of three PDFs, matches references); note D26''s সাত মাইল.', date: 2026-12-08 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -174,10 +183,12 @@ flags:
     ruling: { decision: 'Describe Ramacharitam as Sandhyakar Nandi''s poem about Rampala, not an autobiography.', date: 2026-12-08 }
   - code: R4
     title: Builder of Shalban Vihara
-    status: open
+    status: ruled
     claims:
-      - { text: 'রাজা দেবপাল', doc: D03, page: 23, pageEnd: 27 }
+      - { text: 'রাজা দেবপাল', doc: D03, page: 24 }
+      - { text: 'শালবন বিহার নির্মাণ করেন: শ্রী ভবদেব', doc: D27, page: 27 }
     reference: Bhavadeva of the Deva dynasty
+    ruling: { decision: 'Teach ভবদেব (Deva dynasty), as D27 and standard references say; D03''s রাজা দেবপাল is shown in a note, not taught.', date: 2026-12-08 }
   - code: R5
     title: Maladhar Basu's patron
     status: open
@@ -347,6 +358,20 @@ flags:
       - { text: 'কালিদাসের মহাকাব্য হলো - মেঘদূত', doc: D02, page: 64 }
     reference: Meghaduta is a lyric poem (খণ্ডকাব্য); Raghuvamsha and Kumarasambhava are the mahakavyas
     ruling: { decision: 'Teach মেঘদূত as a খণ্ডকাব্য (lyric poem); Raghuvamsha and Kumarasambhava are the mahakavyas.', date: 2026-12-08 }
+  - code: R30
+    title: Shah Sultan Balkhi as the first preacher of Islam in the subcontinent
+    status: ruled
+    claims:
+      - { text: 'উপমহাদেশে তিনিই প্রথম ইসলাম প্রচারক হিসেবে সমধিক বিবেচিত', doc: D03, page: 6 }
+    reference: Islam reached the subcontinent earlier (Malabar coast traders; Muhammad bin Qasim in Sindh, 712)
+    ruling: { decision: 'Show the slide claim with a note; do not quiz it.', date: 2026-12-08 }
+  - code: R31
+    title: Year of Baba Adam's Mosque
+    status: ruled
+    claims:
+      - { text: '১৪৪৯ খ্রিষ্টাব্দে বিক্রমপুরের শাসক মহান মালিক কাফুরশাহ বাবা আদমের নামে একটি চমৎকার মসজিদ নির্মাণ করেন', doc: D03, page: 51 }
+    reference: The mosque's inscription is dated 888 AH (1483), reign of Jalaluddin Fath Shah; builder Malik Kafur (Banglapedia, Wikipedia)
+    ruling: { decision: 'Teach মালিক কাফুর as builder and 1483 as the inscription date; note the slide''s ১৪৪৯.', date: 2026-12-08 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -413,3 +438,9 @@ flags:
     claims:
       - { text: 'খড়গ, দেব, চন্দ্র, বর্ম, নাস, রাড নামক নানা রাজবংশ', doc: D26, page: 111 }
     ruling: { decision: 'Teach the four described dynasties; the slide line is shown with a note, not quizzed.', date: 2026-12-08 }
+  - code: U13
+    title: Somapura height and area crossed out on the slide
+    status: ruled
+    claims:
+      - { text: 'উচ্চতা: ২৪ মিটার; আয়তন: ৭০.৩১ একর (crossed out by the lecturer)', doc: D03, page: 13 }
+    ruling: { decision: 'Show with a note; do not quiz the figures.', date: 2026-12-08 }
