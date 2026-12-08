@@ -9,6 +9,6 @@ export const PALETTE: Record<number, { fill: string; ink: string }> = {
   7: { fill: '#9fd8dc', ink: '#0b6b76' },
   8: { fill: '#d9cfc4', ink: '#5e5145' },
 };
-export const DISPUTED = '#d9662b';
+export const DISPUTED = '#b4471a';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

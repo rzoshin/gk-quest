@@ -9,3 +9,8 @@ coverage/
 *.log
 # Source slides, OCR and page images stay out of this repository
 /source-material/
+/apps/web/next-env.d.ts
+/apps/web/test-results/
+/apps/web/playwright-report/
+*.tsbuildinfo
+/apps/web/out/

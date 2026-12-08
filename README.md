@@ -11,10 +11,16 @@ A BCS-focused learning platform for Bangladesh Affairs (বাংলাদেশ
 | 3. UX/UI | Clickable mockups approved 2026-12-08 |
 | 4. Learning engine | Done: `packages/memory-engine` |
 | 5. Content | Module 1 pilot done (with map and timeline); modules 2–16 to follow |
-| 6. Full application | Not started |
+| 6. Full application | In progress: `apps/web` (Next.js), progress kept in the browser |
 | 7. QA and launch | Not started |
 
-The web app comes in Phase 6. Content format: [docs/content.md](docs/content.md).
+The web app is in `apps/web` (see its README). Content format: [docs/content.md](docs/content.md).
+
+```bash
+pnpm install
+pnpm --filter @gk-quest/web dev      # http://localhost:3000
+pnpm --filter @gk-quest/web build    # STATIC_EXPORT=1 for a static site in apps/web/out
+```
 
 ## Ground rules
 
