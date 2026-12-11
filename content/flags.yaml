@@ -100,11 +100,13 @@ flags:
       - { text: '2008', doc: D29, page: 53 }
   - code: C16
     title: Two people called Nasiruddin Mahmud
-    status: open
+    status: ruled
     claims:
       - { text: 'Treated as one person', doc: D04, page: 13 }
       - { text: 'Treated as one person', doc: D04, page: 25 }
       - { text: 'Separated', doc: D27, page: 116 }
+    reference: Iltutmish's eldest son Nasiruddin Mahmud governed Bengal (d. 1229); his youngest son of the same name was Delhi Sultan 1246–66
+    ruling: { decision: 'Follow D27 p116: two people. The eldest son (d. 1229) is the first Turkic ruler of Bengal; the Delhi Sultan of 1246–66 (ফকির বাদশাহ) is the youngest son. D04''s merged claim is shown with a note, not quizzed.', date: 2026-12-11 }
   - code: C17
     title: Aryan homeland
     status: ruled
@@ -159,6 +161,14 @@ flags:
       - { text: 'বগুড়া হতে সাত মাইল দূরে মহাস্থানগড়', doc: D26 }
     reference: About 13 km (8 miles) north of Bogura town
     ruling: { decision: 'Teach ৮ মাইল উত্তরে (two of three PDFs, matches references); note D26''s সাত মাইল.', date: 2026-12-08 }
+  - code: C24
+    title: Bakhtiyar Khalji's capital
+    status: ruled
+    claims:
+      - { text: 'রাজধানী – লক্ষ্মণাবতী/লখনৌতি (গৌড়)', doc: D27, page: 84 }
+      - { text: 'ইওজ খলজি রাজধানী দেবকোট থেকে গৌড় বা লখনৌতিতে স্থানান্তর করেন', doc: D04, page: 9 }
+    reference: Bakhtiyar ruled from Devkot; Iwaz Khalji moved the seat to Lakhnauti
+    ruling: { decision: 'Teach Iwaz''s move from দেবকোট to লখনৌতি; show D27''s Bakhtiyar-capital line with a note, not quizzed.', date: 2026-12-11 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -372,6 +382,21 @@ flags:
       - { text: '১৪৪৯ খ্রিষ্টাব্দে বিক্রমপুরের শাসক মহান মালিক কাফুরশাহ বাবা আদমের নামে একটি চমৎকার মসজিদ নির্মাণ করেন', doc: D03, page: 51 }
     reference: The mosque's inscription is dated 888 AH (1483), reign of Jalaluddin Fath Shah; builder Malik Kafur (Banglapedia, Wikipedia)
     ruling: { decision: 'Teach মালিক কাফুর as builder and 1483 as the inscription date; note the slide''s ১৪৪৯.', date: 2026-12-08 }
+  - code: R32
+    title: '"Alexander of India" credited to Ibn Battuta'
+    status: ruled
+    claims:
+      - { text: 'ভারতের আলেক্সান্ডার (ইবনে বতুতা)', doc: D04, page: 31 }
+      - { text: 'ভারতের আলেক্সান্ডার (ইবনে বতুতা)', doc: D27, page: 73 }
+    reference: Alauddin styled himself Sikandar-i-Sani on his coins; Ibn Battuta came under Muhammad bin Tughlaq
+    ruling: { decision: 'Teach the nickname for Alauddin Khalji; do not teach the Ibn Battuta attribution.', date: 2026-12-11 }
+  - code: R33
+    title: Number of soldiers with Bakhtiyar at Nadia
+    status: ruled
+    claims:
+      - { text: 'মাত্র ১৭ জন সৈন্য নিয়ে', doc: D27, page: 84 }
+    reference: Minhaj-i-Siraj's Tabaqat-i-Nasiri gives 18 horsemen
+    ruling: { decision: 'Keep the slide''s ১৭ as the answer and accept ১৮, with a note.', date: 2026-12-11 }
   - code: U1
     title: Mohammadullah's term start
     status: open
