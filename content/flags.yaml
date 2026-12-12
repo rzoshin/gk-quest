@@ -5,10 +5,11 @@
 flags:
   - code: C1
     title: First Battle of Panipat date
-    status: open
+    status: ruled
     claims:
       - { text: '12 April 1526', doc: D06, page: 10 }
       - { text: '21 April 1526', doc: D14, page: 7 }
+    ruling: { decision: 'Teach 21 April 1526 (the usual date); accept 12 April and mention it in a note.', date: 2026-12-12 }
   - code: C2
     title: Rennell's map
     status: open
@@ -200,6 +201,46 @@ flags:
       - { text: 'জালালউদ্দিন মাহমুদ; later জামালউদ্দিন', doc: D05, page: 13 }
       - { text: 'জালালউদ্দিন মুহাম্মদ শাহ', doc: D27, page: 100 }
     ruling: { decision: 'Teach জালালউদ্দিন মুহাম্মদ শাহ; treat the p13 forms as slips and accept জালালউদ্দিন.', date: 2026-12-11 }
+  - code: C29
+    title: Grand Trunk Road end point and length
+    status: ruled
+    claims:
+      - { text: 'সোনারগাঁ থেকে দিল্লি', doc: D14, page: 19 }
+      - { text: 'সোনারগাঁ থেকে লাহোর/পেশোয়ার, ৩০০০ মাইল', doc: D06, page: 23 }
+    ruling: { decision: 'Teach that it starts at Sonargaon and that Sher Shah built it; do not quiz its end point or length.', date: 2026-12-12 }
+  - code: C30
+    title: Who made Persian the official language
+    status: ruled
+    claims:
+      - { text: 'টোডরমল (Akbar''s court)', doc: D14, page: 25 }
+      - { text: 'জাহাঙ্গীর', doc: D06, page: 36 }
+    reference: Persian became the language of revenue records under Akbar, through Todar Mal
+    ruling: { decision: 'Teach Todar Mal under Akbar; show the Jahangir line with a note and do not quiz it.', date: 2026-12-12 }
+  - code: C31
+    title: Start of Shah Jahan's reign
+    status: ruled
+    claims:
+      - { text: '১৬২৮', doc: D06, page: 16 }
+      - { text: '১৬২৮', doc: D14, page: 12 }
+      - { text: '১৬২৭', doc: D06, page: 43 }
+      - { text: '১৬২৭', doc: D14, page: 42 }
+    reference: Jahangir died Oct 1627; Shah Jahan crowned Feb 1628
+    ruling: { decision: 'Teach 1628; accept 1627.', date: 2026-12-12 }
+  - code: C32
+    title: Year Shah Shuja moved the capital to Rajmahal
+    status: ruled
+    claims:
+      - { text: '১৬৩৮', doc: D06, page: 44 }
+      - { text: '১৬৩৯', doc: D14, page: 53 }
+    reference: Shuja became subahdar of Bengal in 1639
+    ruling: { decision: 'Teach 1639; accept 1638.', date: 2026-12-12 }
+  - code: C33
+    title: Site of the first English factory in Bengal
+    status: ruled
+    claims:
+      - { text: 'পিপিলাই', doc: D06, page: 44 }
+      - { text: 'হরিহরপুর', doc: D14, page: 42 }
+    ruling: { decision: 'Show both with a note; do not quiz. Revisit in the British-period module.', date: 2026-12-12 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -240,23 +281,26 @@ flags:
     ruling: { decision: 'Teach Ruknuddin Barbak Shah as the patron; show the slides'' Hussain Shah in a note.', date: 2026-12-11 }
   - code: R6
     title: Builder of the Golden Temple
-    status: open
+    status: ruled
     claims:
       - { text: 'Akbar', doc: D06, page: 31, pageEnd: 32 }
       - { text: 'Akbar', doc: D14, page: 25 }
     reference: Built by the Sikh Gurus
+    ruling: { decision: 'Show with a note that the Golden Temple was built by the Sikh Gurus; do not quiz.', date: 2026-12-12 }
   - code: R7
     title: Taj Mahal architect
-    status: open
+    status: ruled
     claims:
       - { text: 'Ustad Isa Khan', doc: D06, page: 43 }
     reference: Ustad Ahmad Lahori
+    ruling: { decision: 'Teach Ustad Isa Khan as the lectures and most exam guides do; accept Ustad Ahmad Lahori and explain in a note.', date: 2026-12-12 }
   - code: R8
     title: Shah Shuja and English trade rights
-    status: open
+    status: ruled
     claims:
       - { text: 'Granted in 1615', doc: D06, page: 44 }
     reference: Shuja was subahdar from 1639
+    ruling: { decision: 'Shuja became subahdar in 1639, so 1615 cannot be right. Show with a note; do not quiz.', date: 2026-12-12 }
   - code: R9
     title: Dholai Khal
     status: open
@@ -452,6 +496,20 @@ flags:
       - { text: 'নির্মাতা: নাসিরউদ্দিন মাহমুদ শাহ', doc: D27, page: 115 }
     reference: Built by Bakht Binat during Nasiruddin Mahmud Shah's reign
     ruling: { decision: 'Ask for the reign (কার আমলে), which gives the same answer; explain in a note.', date: 2026-12-11 }
+  - code: R37
+    title: Agra Fort credited to Jahangir
+    status: ruled
+    claims:
+      - { text: 'আগ্রার দূর্গ নির্মাণ করেন (জাহাঙ্গীর)', doc: D14, page: 36 }
+    reference: Rebuilt by Akbar from 1565; D06 p41 says আকবর থেকে আওরঙ্গজেব
+    ruling: { decision: 'Show with a note; do not quiz.', date: 2026-12-12 }
+  - code: R38
+    title: Isa Khan "founding" Sonargaon
+    status: ruled
+    claims:
+      - { text: 'রাজধানী সোনারগাঁও এর পত্তন করেন', doc: D14, page: 49 }
+    reference: Sonargaon was already a capital under the Sultanate
+    ruling: { decision: 'Teach "his capital was Sonargaon" (D07 p19).', date: 2026-12-12 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -530,3 +588,9 @@ flags:
     claims:
       - { text: 'বাগেরহাটে ''মিঠা পুকুর'' খনন করেন- নাসিরউদ্দিন নুসরাত শাহ', doc: D27, page: 112 }
     ruling: { decision: 'Not confirmed by any other lecture or reference checked. Show with a note; do not quiz.', date: 2026-12-11 }
+  - code: U15
+    title: Sher Shah's "Afghan fort" at the Dhaka jail
+    status: ruled
+    claims:
+      - { text: 'তিনি ঢাকা কেন্দ্রীয় কারাগারে ''আফগান দুর্গ'' নির্মাণ করেন', doc: D14, page: 20 }
+    ruling: { decision: 'Wording unclear and unconfirmed. Show with a note; do not quiz.', date: 2026-12-12 }
