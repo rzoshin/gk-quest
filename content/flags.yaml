@@ -169,6 +169,37 @@ flags:
       - { text: 'ইওজ খলজি রাজধানী দেবকোট থেকে গৌড় বা লখনৌতিতে স্থানান্তর করেন', doc: D04, page: 9 }
     reference: Bakhtiyar ruled from Devkot; Iwaz Khalji moved the seat to Lakhnauti
     ruling: { decision: 'Teach Iwaz''s move from দেবকোট to লখনৌতি; show D27''s Bakhtiyar-capital line with a note, not quizzed.', date: 2026-12-11 }
+  - code: C25
+    title: Year Nasiruddin Mahmud Shah took the throne (later Ilyas Shahi)
+    status: ruled
+    claims:
+      - { text: '১৪৫২ খ্রিষ্টাব্দে মাহমুদ ... গৌড়ের সিংহাসনে বসেন', doc: D05, page: 16 }
+      - { text: 'পরবর্তী ইলিয়াস শাহী বংশ (১৪৩৫-১৪৮৭)', doc: D27, page: 102 }
+    reference: Banglapedia gives his reign as 1435-1459
+    ruling: { decision: 'Teach ১৪৩৫ (D27 and reference); show D05''s ১৪৫২ with a note, not quizzed.', date: 2026-12-11 }
+  - code: C26
+    title: Alauddin Hussain Shah's capital
+    status: ruled
+    claims:
+      - { text: 'রাজধানী ছিল গৌড়', doc: D05, page: 20 }
+      - { text: 'রাজধানী ছিল একডালা (গৌড়)', doc: D27, page: 108 }
+    ruling: { decision: 'Teach গৌড় (একডালা) and accept either name.', date: 2026-12-11 }
+  - code: C27
+    title: Where Alauddin Ali Shah moved his capital
+    status: ruled
+    claims:
+      - { text: 'পান্ডুয়ায় (ফিরোজাবাদে)', doc: D05, page: 6 }
+      - { text: 'গৌড়নগরে (ফিরোজাবাদ)', doc: D27, page: 97 }
+    reference: Firozabad was at Pandua
+    ruling: { decision: 'Teach ফিরোজাবাদ (পান্ডুয়া); accept ফিরোজাবাদ or পান্ডুয়া.', date: 2026-12-11 }
+  - code: C28
+    title: Jadu's name after conversion
+    status: ruled
+    claims:
+      - { text: 'জালালউদ্দিন মুহাম্মদ শাহ', doc: D05, page: 12 }
+      - { text: 'জালালউদ্দিন মাহমুদ; later জামালউদ্দিন', doc: D05, page: 13 }
+      - { text: 'জালালউদ্দিন মুহাম্মদ শাহ', doc: D27, page: 100 }
+    ruling: { decision: 'Teach জালালউদ্দিন মুহাম্মদ শাহ; treat the p13 forms as slips and accept জালালউদ্দিন.', date: 2026-12-11 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -201,10 +232,12 @@ flags:
     ruling: { decision: 'Teach ভবদেব (Deva dynasty), as D27 and standard references say; D03''s রাজা দেবপাল is shown in a note, not taught.', date: 2026-12-08 }
   - code: R5
     title: Maladhar Basu's patron
-    status: open
+    status: ruled
     claims:
       - { text: 'Hussain Shah', doc: D05, page: 21 }
-    reference: Ruknuddin Barbak Shah
+      - { text: 'Hussain Shah', doc: D27, page: 109 }
+    reference: Ruknuddin Barbak Shah (Srikrishnavijay written 1473-1480; Banglapedia says Barbak Shah gave him the title Gunaraj Khan)
+    ruling: { decision: 'Teach Ruknuddin Barbak Shah as the patron; show the slides'' Hussain Shah in a note.', date: 2026-12-11 }
   - code: R6
     title: Builder of the Golden Temple
     status: open
@@ -397,6 +430,28 @@ flags:
       - { text: 'মাত্র ১৭ জন সৈন্য নিয়ে', doc: D27, page: 84 }
     reference: Minhaj-i-Siraj's Tabaqat-i-Nasiri gives 18 horsemen
     ruling: { decision: 'Keep the slide''s ১৭ as the answer and accept ১৮, with a note.', date: 2026-12-11 }
+  - code: R34
+    title: Ghiyasuddin Azam Shah and Raja Man Singh of Jaipur
+    status: ruled
+    claims:
+      - { text: 'জয়পুরের রাজা মান সিংহের সঙ্গে তিনি বন্ধুত্ব স্থাপন করেন', doc: D27, page: 99 }
+    reference: Man Singh of Amber was Akbar's general, about two centuries after Azam Shah (1393-1411)
+    ruling: { decision: 'Show with a note; do not quiz.', date: 2026-12-11 }
+  - code: R35
+    title: Krittibas's patron
+    status: ruled
+    claims:
+      - { text: 'জালালউদ্দিন মুহাম্মদ শাহ এর পৃষ্ঠপোষকতায় কৃত্তিবাস রামায়ন রচনা করেন', doc: D05, page: 15 }
+      - { text: 'same', doc: D27, page: 101 }
+    reference: Krittibas names only a "Gaudeshwar"; identifications differ (Raja Ganesh, Jalaluddin, Ruknuddin Barbak Shah per Banglapedia)
+    ruling: { decision: 'Show the slide claim with a note; do not quiz the patron.', date: 2026-12-11 }
+  - code: R36
+    title: Builder of the Binat Bibi mosque
+    status: ruled
+    claims:
+      - { text: 'নির্মাতা: নাসিরউদ্দিন মাহমুদ শাহ', doc: D27, page: 115 }
+    reference: Built by Bakht Binat during Nasiruddin Mahmud Shah's reign
+    ruling: { decision: 'Ask for the reign (কার আমলে), which gives the same answer; explain in a note.', date: 2026-12-11 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -469,3 +524,9 @@ flags:
     claims:
       - { text: 'উচ্চতা: ২৪ মিটার; আয়তন: ৭০.৩১ একর (crossed out by the lecturer)', doc: D03, page: 13 }
     ruling: { decision: 'Show with a note; do not quiz the figures.', date: 2026-12-08 }
+  - code: U14
+    title: Mitha Pukur in Bagerhat attributed to Nusrat Shah
+    status: ruled
+    claims:
+      - { text: 'বাগেরহাটে ''মিঠা পুকুর'' খনন করেন- নাসিরউদ্দিন নুসরাত শাহ', doc: D27, page: 112 }
+    ruling: { decision: 'Not confirmed by any other lecture or reference checked. Show with a note; do not quiz.', date: 2026-12-11 }
