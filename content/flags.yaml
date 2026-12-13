@@ -12,40 +12,46 @@ flags:
     ruling: { decision: 'Teach 21 April 1526 (the usual date); accept 12 April and mention it in a note.', date: 2026-12-12 }
   - code: C2
     title: Rennell's map
-    status: open
+    status: ruled
     claims:
-      - { text: '1771', doc: D08, page: 21 }
+      - { text: '1779 (audit OCR read 1771)', doc: D08, page: 21 }
       - { text: '1779', doc: D15, page: 11 }
+    ruling: { decision: 'Both lectures print 1779 on the page images; the audit''s 1771 for D08 p21 was an OCR misreading. Taught as 1779.', date: 2026-12-13 }
   - code: C3
     title: Decennial Settlement (দশশালা)
-    status: open
+    status: ruled
     claims:
       - { text: '1790', doc: D08, page: 66 }
       - { text: '1789', doc: D15, page: 49 }
+    ruling: { decision: 'Taught as 1789-90 (made in 1789, completed in 1790); both years accepted.', date: 2026-12-13 }
   - code: C4
     title: Indigo Commission
-    status: open
+    status: ruled
     claims:
       - { text: '1861', doc: D08 }
       - { text: '1860', doc: D16, page: 22 }
+    ruling: { decision: 'Commission appointed 1860, reported 1861. Taught as 1860; 1861 accepted.', date: 2026-12-13 }
   - code: C5
     title: Haji Muhammad Mohsin's birth
-    status: open
+    status: ruled
     claims:
       - { text: '1730', doc: D08 }
       - { text: '1732', doc: D16, page: 111 }
+    ruling: { decision: 'Taught as 1732 (D16, Banglapedia); 1730 accepted.', date: 2026-12-13 }
   - code: C6
     title: Five-year settlement (পাঁচশালা)
-    status: open
+    status: ruled
     claims:
       - { text: '1772–76', doc: D08, page: 42 }
       - { text: '1774', doc: D08, page: 66 }
+    ruling: { decision: 'Taught as 1772 (start of the five-year settlement); 1774 accepted.', date: 2026-12-13 }
   - code: C7
     title: Hawkins' arrival
-    status: open
+    status: ruled
     claims:
       - { text: '1608', doc: D08 }
-      - { text: '1609', doc: D14, page: 94 }
+      - { text: '1608 (audit OCR read 1609)', doc: D14, page: 94 }
+    ruling: { decision: 'Both lectures show 1608 on the page images; the audit''s 1609 for D14 p94 was an OCR misreading. Taught as 1608.', date: 2026-12-13 }
   - code: C8
     title: Start of Nawabi rule
     status: ruled
@@ -78,16 +84,18 @@ flags:
     ruling: { decision: 'Teach Gopala 750-781, which both decks give for his reign; D26''s 756 heading is shown with a note, not quizzed.', date: 2026-12-08 }
   - code: C12
     title: First rebellion against the British
-    status: open
+    status: ruled
     claims:
       - { text: 'One claim', doc: D08, page: 97 }
       - { text: 'A different claim', doc: D08, page: 105 }
+    ruling: { decision: 'First rebellion against the Company: the Fakir-Sannyasi rebellion (1760). Joan Bux Khan keeps the slide title "first to raise the flag of rebellion" on his own card, which is not asked as "the first rebellion".', date: 2026-12-13 }
   - code: C13
     title: Order of European arrivals
-    status: open
+    status: ruled
     claims:
       - { text: 'English before Dutch', doc: D08, page: 5 }
       - { text: 'A different order', doc: D08, page: 13 }
+    ruling: { decision: 'Order follows the Bengal arrival years on the slides: Portuguese 1516, English 1600, Dutch 1630, French 1674, Danes 1676.', date: 2026-12-13 }
   - code: C14
     title: First freed district or area in 1971
     status: open
@@ -119,11 +127,12 @@ flags:
     ruling: { decision: 'Teach both homelands as the slides give them; the homeland is not quizzed.', date: 2026-12-08 }
   - code: C18
     title: Widow Remarriage Act 1856
-    status: open
+    status: ruled
     claims:
       - { text: 'Dalhousie', doc: D08, page: 67 }
       - { text: 'Dalhousie', doc: D15, page: 50 }
       - { text: 'Drafted under Dalhousie, signed by Canning', doc: D08, page: 71 }
+    ruling: { decision: 'Drafted under Dalhousie, enacted (signed) by Canning in July 1856. Cards ask who enacted it: Canning.', date: 2026-12-13 }
   - code: C19
     title: Where the Austric people came from
     status: ruled
@@ -250,6 +259,44 @@ flags:
       - { text: 'শায়েস্তা খান', doc: D14, page: 64 }
       - { text: 'উমিদ খাঁ (শায়েস্তা খাঁর পুত্র), শায়েস্তা খাঁর আমলে', doc: D27, page: 115 }
     ruling: { decision: 'Ask whose era it is (Shaista Khan); accept Umid Khan; explain in a note.', date: 2026-12-13 }
+  - code: C35
+    title: Number of East India Company founders
+    status: ruled
+    claims:
+      - { text: '২১৭ জন বণিক (handwritten correction ২১৮)', doc: D08, page: 8 }
+      - { text: '২১৮ জন বণিক', doc: D14, page: 93 }
+    ruling: { decision: 'Taught as 218; 217 accepted.', date: 2026-12-13 }
+  - code: C36
+    title: End year of the Fakir-Sannyasi rebellion
+    status: ruled
+    claims:
+      - { text: '১৭৬০-১৮৬০', doc: D08, page: 96 }
+      - { text: '১৭৬০-১৮০০', doc: D16, page: 17 }
+    ruling: { decision: 'Taught as 1760-1800 (D16 and standard histories).', date: 2026-12-13 }
+  - code: C37
+    title: Start year of the Chakma (Karpas) rebellion
+    status: ruled
+    claims:
+      - { text: '১৭৭৭-১৭৮৭', doc: D08, page: 99 }
+      - { text: '১৭৭৬-১৭৮৭', doc: D08, page: 100 }
+      - { text: '১৭৭৬-১৭৮৭', doc: D16, page: 18 }
+    ruling: { decision: 'Taught as 1776-1787; 1777 accepted.', date: 2026-12-13 }
+  - code: C38
+    title: Haji Shariatullah's birth and death years
+    status: ruled
+    claims:
+      - { text: 'জন্ম ১৭৮১, মৃত্যু ১৮৪০', doc: D08, page: 109 }
+      - { text: 'stamp: 1770-1839', doc: D08, page: 108 }
+      - { text: 'stamp: 1770-1839', doc: D16, page: 20 }
+    ruling: { decision: 'Show 1781-1840 (D08 text, standard references) with a note on the stamp; years not quizzed.', date: 2026-12-13 }
+  - code: C39
+    title: Start of the governor-general period
+    status: ruled
+    claims:
+      - { text: 'গভর্নর জেনারেল (১৭৭৩-১৮৫৮)', doc: D08, page: 19 }
+      - { text: 'বাংলায় গভর্নর জেনারেলের শাসন (১৭৭৪-১৮৫৮)', doc: D08, page: 34 }
+      - { text: 'বাংলায় গভর্নর জেনারেলের শাসন (১৭৭৪-১৮৫৮)', doc: D15, page: 23 }
+    ruling: { decision: 'Post created by the 1773 Regulating Act, taken up by Hastings in 1774; both years accepted.', date: 2026-12-13 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -521,6 +568,57 @@ flags:
       - { text: 'রাজধানী সোনারগাঁও এর পত্তন করেন', doc: D14, page: 49 }
     reference: Sonargaon was already a capital under the Sultanate
     ruling: { decision: 'Teach "his capital was Sonargaon" (D07 p19).', date: 2026-12-12 }
+  - code: R39
+    title: Date of Mangal Pandey's revolt at Barrackpore
+    status: ruled
+    claims:
+      - { text: '১৮৫৭ সালের ২৬ জানুয়ারি মঙ্গল পান্ডের নেতৃত্বে ব্যারাকপুরে', doc: D08, page: 90 }
+      - { text: '১৮৫৭ সালের ২৬ জানুয়ারি মঙ্গল পান্ডের নেতৃত্বে ব্যারাকপুরে', doc: D15, page: 53 }
+    reference: 'Standard references: Mangal Pandey attacked his officers at Barrackpore on 29 March 1857.'
+    ruling: { decision: 'Show the slide date with a note giving 29 March 1857; the date is not quizzed. Place and person are quizzed.', date: 2026-12-13 }
+  - code: R40
+    title: Viceroy credited with the Kushtia-Darshana railway (1862)
+    status: ruled
+    claims:
+      - { text: 'কুষ্টিয়া থেকে দর্শনা রেল লাইন চালু করেন - লর্ড ক্যানিং ১৮৬২', doc: D15, page: 47 }
+      - { text: 'কুষ্টিয়া-দর্শনা রেল লাইন - ক্যানিং ১৮৬২', doc: D08, page: 88 }
+    reference: 'Canning left India in March 1862; the line opened on 15 November 1862 under Lord Elgin.'
+    ruling: { decision: 'Quiz the line and the year 1862; show the Canning attribution with a note but do not ask it.', date: 2026-12-13 }
+  - code: R41
+    title: Year of the Lahore session on the two-nation theory slide
+    status: ruled
+    claims:
+      - { text: 'তারিখ: ২৩ মার্চ, ১৯৩৯', doc: D16, page: 76 }
+    reference: 'The 27th Muslim League session at Lahore met in March 1940 (D16 p78 says 23 March 1940).'
+    ruling: { decision: 'Lahore Resolution taught as 23 March 1940; the 1939 on p76 is shown in the statement only.', date: 2026-12-13 }
+  - code: R42
+    title: Number of Simon Commission members
+    status: ruled
+    claims:
+      - { text: 'এর সদস্য ছিল ৮ জন', doc: D16, page: 43 }
+    reference: 'Standard references: seven members (Sir John Simon and six other MPs).'
+    ruling: { decision: 'Member count not quizzed.', date: 2026-12-13 }
+  - code: R43
+    title: Year Rash Behari Bose fled to Japan
+    status: ruled
+    claims:
+      - { text: '১৯২৩ সালে জাপানে পালিয়ে যান', doc: D16, page: 25 }
+    reference: 'Standard biographies: he reached Japan in 1915 and became a Japanese citizen in 1923.'
+    ruling: { decision: 'Year not quizzed; note gives 1915.', date: 2026-12-13 }
+  - code: R44
+    title: Viceroy during the 1943 Bengal famine
+    status: ruled
+    claims:
+      - { text: 'লর্ড ওয়াভেল (১৯৪৩-১৯৪৭): তার আমলে ১৯৪৩ সালে ভয়াবহ দুর্ভিক্ষ', doc: D16, page: 8 }
+    reference: 'The famine began under Linlithgow; Wavell took office in October 1943.'
+    ruling: { decision: 'Viceroy link not quizzed; the famine year is.', date: 2026-12-13 }
+  - code: R45
+    title: Muslim League seats in the 1946 Bengal election
+    status: ruled
+    claims:
+      - { text: '১২২টি মুসলিম আসনের মধ্যে মুসলিম লীগ লাভ করে- ১১৪টি', doc: D16, page: 67 }
+    reference: 'Standard references: 113 (sometimes 114) of 119 Muslim seats.'
+    ruling: { decision: 'Seat count shown, not quizzed.', date: 2026-12-13 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -610,4 +708,10 @@ flags:
     status: ruled
     claims:
       - { text: 'বাংলার শেষ নবাব: নিজাম উদ্দৌলা', doc: D07, page: 41 }
-    ruling: { decision: 'Name unclear (possibly Najmuddaula); show with a note, do not quiz. Revisit in the British-period module.', date: 2026-12-13 }
+    ruling: { decision: 'Name unclear (possibly Najmuddaula); show with a note, do not quiz. Module 8 check: D15 p2 and D08 p18 name Mir Jafar''s son নাজিম-উদ-দৌলা (Najmuddaula), installed in 1765, which matches; the card stays held because neither lecture calls him the last nawab.', date: 2026-12-13 }
+  - code: U17
+    title: Name of the Muslim League's first president
+    status: ruled
+    claims:
+      - { text: 'প্রথম সভাপতি: আগা মোহাম্মদ খান', doc: D15, page: 84 }
+    ruling: { decision: 'Read as Aga Khan III (Sir Sultan Muhammad Shah); both spellings accepted.', date: 2026-12-13 }
