@@ -63,6 +63,23 @@ describe('renderTimeline', () => {
     expect(html).not.toContain('সুলতানি যুগ');
   });
 
+  it('splits the British Raj (to 1947) from the Pakistan period (1948-1970)', () => {
+    const html = renderTimeline({
+      ...timeline,
+      events: [
+        { year: 1947, when: '১৯৪৭', label: 'a', facts: [] },
+        { year: 1948, when: '১৯৪৮', label: 'b', facts: [] },
+        { year: 1970, when: '১৯৭০', label: 'c', facts: [] },
+        { year: 1971, when: '১৯৭১', label: 'd', facts: [] },
+      ],
+    });
+    expect(html.indexOf('ব্রিটিশ রাজ (১৮৫৮-১৯৪৭)')).toBeLessThan(html.indexOf('>a<'));
+    expect(html.indexOf('পাকিস্তান আমল (১৯৪৮-১৯৭০)')).toBeGreaterThan(html.indexOf('>a<'));
+    expect(html.indexOf('পাকিস্তান আমল (১৯৪৮-১৯৭০)')).toBeLessThan(html.indexOf('>b<'));
+    expect(html.indexOf('স্বাধীনতা ও পরবর্তী যুগ')).toBeGreaterThan(html.indexOf('>c<'));
+    expect(html.indexOf('স্বাধীনতা ও পরবর্তী যুগ')).toBeLessThan(html.indexOf('>d<'));
+  });
+
   it('splits company rule (1757-1857) from the British Raj', () => {
     const html = renderTimeline({
       ...timeline,
@@ -73,7 +90,7 @@ describe('renderTimeline', () => {
       ],
     });
     expect(html).toContain('কোম্পানি শাসন (১৭৫৭-১৮৫৭)');
-    expect(html).toContain('ব্রিটিশ রাজ ও পরবর্তী যুগ');
+    expect(html).toContain('ব্রিটিশ রাজ (১৮৫৮-১৯৪৭)');
     expect(html).not.toContain('আফগান ও মোগল যুগ');
     expect(html.indexOf('কোম্পানি শাসন')).toBeLessThan(html.indexOf('>a<'));
     expect(html.indexOf('ব্রিটিশ রাজ')).toBeGreaterThan(html.indexOf('>b<'));
