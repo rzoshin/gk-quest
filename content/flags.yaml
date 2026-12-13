@@ -104,10 +104,11 @@ flags:
       - { text: 'Jashore and Sylhet', doc: D18, page: 20 }
   - code: C15
     title: UNGA recognition of International Mother Language Day
-    status: open
+    status: ruled
     claims:
       - { text: '2002', doc: D29, page: 51 }
       - { text: '2008', doc: D29, page: 53 }
+    ruling: { decision: 'Taught as 2002: UN General Assembly resolution A/RES/56/262 welcomed UNESCO''s proclamation. The slide''s 5 December 2008 (63rd session) declaration has no matching UN record, so that card is shown with a note and not quizzed.', date: 2026-12-14 }
   - code: C16
     title: Two people called Nasiruddin Mahmud
     status: ruled
@@ -619,6 +620,27 @@ flags:
       - { text: '১২২টি মুসলিম আসনের মধ্যে মুসলিম লীগ লাভ করে- ১১৪টি', doc: D16, page: 67 }
     reference: 'Standard references: 113 (sometimes 114) of 119 Muslim seats.'
     ruling: { decision: 'Seat count shown, not quizzed.', date: 2026-12-13 }
+  - code: R46
+    title: One Unit and the Legal Framework Order
+    status: ruled
+    claims:
+      - { text: 'LFO (৩০ মার্চ ১৯৭০): One Unit ফর্মুলা বাস্তবায়নের উদ্যোগ নেয়া হলো', doc: D31, page: 48 }
+    reference: 'Standard references: Yahya Khan dissolved One Unit (effective 1 July 1970) before the 1970 election; One Unit itself dates from 1955.'
+    ruling: { decision: 'Not taught. The lesson teaches only the LFO date (30 March 1970).', date: 2026-12-14 }
+  - code: R47
+    title: Where the Democratic Action Committee was formed
+    status: ruled
+    claims:
+      - { text: 'গঠন: ৮ জানুয়ারি, ১৯৬৯। বঙ্গবন্ধু শেখ মুজিবুর রহমান এর বাসভবনে ৮টি বিরোধীদল গঠন করে', doc: D31, page: 26 }
+    reference: 'Bangabandhu was in custody in the Agartala case on 8 January 1969 (D31 p20), so a meeting at his residence is doubtful.'
+    ruling: { decision: 'Date and the 8 parties taught; the venue is not taught.', date: 2026-12-14 }
+  - code: R48
+    title: Bhasani as a member of Bangladesh's parliament
+    status: ruled
+    claims:
+      - { text: '১৯৭৩-৭৫ - বাংলাদেশের সংসদ সদস্য (আসন: ময়মনসিংহ-৩০/ বর্তমান কিশোরগঞ্জ-০৫)', doc: D30, page: 36 }
+    reference: 'Standard biographies do not record Bhasani as a member of the 1973 Jatiya Sangsad.'
+    ruling: { decision: 'Not taught.', date: 2026-12-14 }
   - code: U1
     title: Mohammadullah's term start
     status: open
@@ -631,24 +653,28 @@ flags:
       - { text: 'Killed 10 November 1987 but placed under 1990', doc: D19, page: 34 }
   - code: U3
     title: Silchar language martyrs date
-    status: open
+    status: ruled
     claims:
       - { text: '"1964" in OCR (usually 19 May 1961)', doc: D29, page: 56 }
+    ruling: { decision: 'Page image reads ১৯৬১র ১৯শে মে; the OCR "1964" was a misread. Taught as 19 May 1961, 11 martyrs.', date: 2026-12-14 }
   - code: U4
     title: Six-Point booklet date
-    status: open
+    status: ruled
     claims:
       - { text: 'Date unclear', doc: D31, page: 8 }
+    ruling: { decision: 'Page image clearly reads ২১ ফেব্রুয়ারি ১৯৬৬ for the booklet "আমাদের বাঁচার দাবি: ছয় দফা কর্মসূচি"; taught as shown. Formal presentation stays 23 March 1966 (D31 p9).', date: 2026-12-14 }
   - code: U5
     title: 1970 Awami League seat counts
-    status: open
+    status: ruled
     claims:
       - { text: 'Garbled (167/169 national, 288/298 provincial)', doc: D31, page: 54, pageEnd: 57 }
+    ruling: { decision: 'Page images read 167 of 169 national seats and 298 of 310 provincial seats. Both taught; the provincial card notes that 298 includes reserved women''s seats (288 of 300 general seats).', date: 2026-12-14 }
   - code: U6
     title: Founding of the Nucleus
-    status: open
+    status: ruled
     claims:
       - { text: 'Attributed to Bangabandhu on one line and Sirajul Alam Khan''s group on another', doc: D30, page: 57 }
+    ruling: { decision: 'Taught: a secret Chhatra League study circle formed in 1962 with the three named members (Sirajul Alam Khan, Abdur Razzak, Kazi Aref Ahmed). The line crediting Bangabandhu with forming it is shown with a note and not quizzed.', date: 2026-12-14 }
   - code: U7
     title: Constituent Assembly membership arithmetic
     status: open
