@@ -57,6 +57,12 @@ describe('renderTimeline', () => {
     expect(html).toContain('খ্রিস্টপূর্ব যুগ');
   });
 
+  it('puts Mughal-period years under their own era heading', () => {
+    const html = renderTimeline({ ...timeline, events: [{ year: 1610, when: '১৬১০', label: 'x', facts: [] }] });
+    expect(html).toContain('আফগান ও মোগল যুগ');
+    expect(html).not.toContain('সুলতানি যুগ');
+  });
+
   it('marks disputed events', () => {
     const e = timeline.events[0]!;
     expect(renderTimeline(timeline, { disputed: new Set(e.facts) })).toContain('মতভেদ আছে');
