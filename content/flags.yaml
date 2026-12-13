@@ -48,11 +48,12 @@ flags:
       - { text: '1609', doc: D14, page: 94 }
   - code: C8
     title: Start of Nawabi rule
-    status: open
+    status: ruled
     claims:
       - { text: '1700', doc: D07, page: 21 }
       - { text: '1700', doc: D27, page: 82 }
       - { text: '1717', doc: D07, page: 25 }
+    ruling: { decision: '1700 is when Murshid Quli Khan became diwan; 1717 is when he became subahdar and moved the capital. Teach both in context; for the start of Nawabi rule accept 1700 or 1717.', date: 2026-12-13 }
   - code: C9
     title: First ruler to unite all Bengal
     status: ruled
@@ -241,6 +242,14 @@ flags:
       - { text: 'পিপিলাই', doc: D06, page: 44 }
       - { text: 'হরিহরপুর', doc: D14, page: 42 }
     ruling: { decision: 'Show both with a note; do not quiz. Revisit in the British-period module.', date: 2026-12-12 }
+  - code: C34
+    title: Builder of the Sat Gambuj mosque
+    status: ruled
+    claims:
+      - { text: 'শায়েস্তা খান', doc: D07, page: 16 }
+      - { text: 'শায়েস্তা খান', doc: D14, page: 64 }
+      - { text: 'উমিদ খাঁ (শায়েস্তা খাঁর পুত্র), শায়েস্তা খাঁর আমলে', doc: D27, page: 115 }
+    ruling: { decision: 'Ask whose era it is (Shaista Khan); accept Umid Khan; explain in a note.', date: 2026-12-13 }
   - code: R1
     title: Fa-Hien's visit date
     status: ruled
@@ -303,16 +312,18 @@ flags:
     ruling: { decision: 'Shuja became subahdar in 1639, so 1615 cannot be right. Show with a note; do not quiz.', date: 2026-12-12 }
   - code: R9
     title: Dholai Khal
-    status: open
+    status: ruled
     claims:
       - { text: 'Buriganga''s old name', doc: D07, page: 1 }
     reference: It is a separate canal
+    ruling: { decision: 'Teach that Islam Khan dug the Dholai Khal; do not teach it as the Buriganga''s old name.', date: 2026-12-13 }
   - code: R10
     title: Hussaini Dalan
-    status: open
+    status: ruled
     claims:
       - { text: 'Shaista Khan era', doc: D07, page: 10 }
     reference: Built c. 1642 under Shah Shuja
+    ruling: { decision: 'Both lectures name Mir Murad as builder, which is taught. D14 p56 places it under Shah Shuja (c.1642), D07 p10 under Shaista Khan; the era is not quizzed.', date: 2026-12-13 }
   - code: R11
     title: George Harrison's nationality
     status: open
@@ -594,3 +605,9 @@ flags:
     claims:
       - { text: 'তিনি ঢাকা কেন্দ্রীয় কারাগারে ''আফগান দুর্গ'' নির্মাণ করেন', doc: D14, page: 20 }
     ruling: { decision: 'Wording unclear and unconfirmed. Show with a note; do not quiz.', date: 2026-12-12 }
+  - code: U16
+    title: Name of "the last nawab of Bengal"
+    status: ruled
+    claims:
+      - { text: 'বাংলার শেষ নবাব: নিজাম উদ্দৌলা', doc: D07, page: 41 }
+    ruling: { decision: 'Name unclear (possibly Najmuddaula); show with a note, do not quiz. Revisit in the British-period module.', date: 2026-12-13 }
