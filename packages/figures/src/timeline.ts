@@ -7,8 +7,9 @@ const ERAS: { until: number; name: string }[] = [
   { until: -1, name: 'খ্রিস্টপূর্ব যুগ' },
   { until: 1200, name: 'প্রাচীন ও আদি মধ্যযুগ' },
   { until: 1538, name: 'সুলতানি যুগ (বাংলায় ১৫৩৮ পর্যন্ত)' },
-  { until: 1857, name: 'আফগান ও মোগল যুগ' },
-  { until: Infinity, name: 'ব্রিটিশ ও পরবর্তী যুগ' },
+  { until: 1756, name: 'আফগান ও মোগল যুগ' },
+  { until: 1857, name: 'কোম্পানি শাসন (১৭৫৭-১৮৫৭)' },
+  { until: Infinity, name: 'ব্রিটিশ রাজ ও পরবর্তী যুগ' },
 ];
 
 /**

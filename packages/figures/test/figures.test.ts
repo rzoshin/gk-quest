@@ -63,6 +63,22 @@ describe('renderTimeline', () => {
     expect(html).not.toContain('সুলতানি যুগ');
   });
 
+  it('splits company rule (1757-1857) from the British Raj', () => {
+    const html = renderTimeline({
+      ...timeline,
+      events: [
+        { year: 1757, when: '১৭৫৭', label: 'a', facts: [] },
+        { year: 1857, when: '১৮৫৭', label: 'b', facts: [] },
+        { year: 1858, when: '১৮৫৮', label: 'c', facts: [] },
+      ],
+    });
+    expect(html).toContain('কোম্পানি শাসন (১৭৫৭-১৮৫৭)');
+    expect(html).toContain('ব্রিটিশ রাজ ও পরবর্তী যুগ');
+    expect(html).not.toContain('আফগান ও মোগল যুগ');
+    expect(html.indexOf('কোম্পানি শাসন')).toBeLessThan(html.indexOf('>a<'));
+    expect(html.indexOf('ব্রিটিশ রাজ')).toBeGreaterThan(html.indexOf('>b<'));
+  });
+
   it('marks disputed events', () => {
     const e = timeline.events[0]!;
     expect(renderTimeline(timeline, { disputed: new Set(e.facts) })).toContain('মতভেদ আছে');
