@@ -1,0 +1,8 @@
+# Past BCS questions on module 7, as marked in the lecture slides (D07 p28).
+pastQuestions:
+  - id: pq-37-first-independent-nawab
+    exam: { bcs: 37, kind: prelim }
+    question: 'বাংলার প্রথম স্বাধীন নবাব কে?'
+    source: { doc: D07, page: 28, heading: নবাবী শাসন }
+    lesson: '7.4'
+    facts: [f7.4.05]
